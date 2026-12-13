@@ -1,0 +1,178 @@
+{
+ "client": "kestrel",
+ "planner": "offline",
+ "columns": {
+  "owners": {
+   "owner_id": {
+    "source": "client_no",
+    "confidence": 1.0,
+    "reason": "header 'client_no' and values like ['K100000', 'K100001']"
+   },
+   "owner_type": {
+    "source": "client_category",
+    "confidence": 1.0,
+    "reason": "header 'client_category' and values like ['NATURAL', 'LEGAL']"
+   },
+   "entity_type": {
+    "source": "crs_carf_class",
+    "confidence": 0.83,
+    "reason": "header 'crs_carf_class' and values like ['ACTIVE_NFE', 'EXCLUDED']"
+   },
+   "full_name": {
+    "source": "client_name",
+    "confidence": 0.68,
+    "reason": "header 'client_name' and values like ['Tom\u00e1s Hoffmann', 'Marco Weber']"
+   },
+   "address_country": {
+    "source": "tax_country",
+    "confidence": 0.98,
+    "reason": "header 'tax_country' and values like ['MT', 'IT']"
+   },
+   "tax_residences": {
+    "source": "residence_address_country",
+    "confidence": 0.83,
+    "reason": "header 'residence_address_country' and values like ['MT', 'IT']"
+   },
+   "tins": {
+    "source": "tin",
+    "confidence": 0.96,
+    "reason": "header 'tin' and values like ['3141203M', 'CVVCPB93E26V799F']"
+   },
+   "no_tin_reason": {
+    "source": "tin_exemption",
+    "confidence": 1.0,
+    "reason": "header 'tin_exemption' and values like ['NOT_ISSUED']"
+   },
+   "birth_date": {
+    "source": "date_of_birth",
+    "confidence": 0.86,
+    "reason": "header 'date_of_birth' and values like ['1959-09-19', '1971-08-07']"
+   },
+   "self_cert_signed_on": {
+    "source": "crs_carf_cert_date",
+    "confidence": 0.67,
+    "reason": "header 'crs_carf_cert_date' and values like ['2026-01-29', '2026-04-10']"
+   }
+  },
+  "controlling_persons": {
+   "entity_id": {
+    "source": "client_no",
+    "confidence": 1.0,
+    "reason": "header 'client_no' and values like ['K100044', 'K100056']"
+   },
+   "cp_name": {
+    "source": "controller_name",
+    "confidence": 0.84,
+    "reason": "header 'controller_name' and values like ['Sofia Ramos', 'Carmen Bakker']"
+   },
+   "cp_residences": {
+    "source": "controller_tax_country",
+    "confidence": 1.0,
+    "reason": "header 'controller_tax_country' and values like ['MT', 'NL']"
+   },
+   "cp_tins": {
+    "source": "controller_tin",
+    "confidence": 0.62,
+    "reason": "header 'controller_tin' and values like ['7619106M', '050440846']"
+   },
+   "cp_birth_date": {
+    "source": "controller_dob",
+    "confidence": 0.66,
+    "reason": "header 'controller_dob' and values like ['1966-12-28', '1951-10-15']"
+   }
+  },
+  "assets": {
+   "asset_code": {
+    "source": "instrument",
+    "confidence": 1.0,
+    "reason": "header 'instrument' and values like ['BTC', 'ETH']"
+   },
+   "asset_name": {
+    "source": "instrument_name",
+    "confidence": 0.84,
+    "reason": "header 'instrument_name' and values like ['Bitcoin', 'Ether']"
+   },
+   "asset_class": {
+    "source": "instrument_type",
+    "confidence": 0.72,
+    "reason": "header 'instrument_type' and values like ['COIN', 'STABLE']"
+   }
+  },
+  "transactions": {
+   "tx_id": {
+    "source": "order_ref",
+    "confidence": 1.0,
+    "reason": "header 'order_ref' and values like ['KT500000', 'KT500001']"
+   },
+   "owner_id": {
+    "source": "client_no",
+    "confidence": 1.0,
+    "reason": "header 'client_no' and values like ['K100295', 'K100485']"
+   },
+   "tx_date": {
+    "source": "settlement_date",
+    "confidence": 1.0,
+    "reason": "header 'settlement_date' and values like ['2026-11-25T07:02:00Z', '2026-02-05T20:53:00Z']"
+   },
+   "tx_type": {
+    "source": "order_kind",
+    "confidence": 0.88,
+    "reason": "header 'order_kind' and values like ['BUY', 'SELL']"
+   },
+   "asset_code": {
+    "source": "instrument",
+    "confidence": 1.0,
+    "reason": "header 'instrument' and values like ['ETH', 'BTC']"
+   },
+   "units": {
+    "source": "quantity",
+    "confidence": 1.0,
+    "reason": "header 'quantity' and values like ['0.629156', '0.000991']"
+   },
+   "fiat_value": {
+    "source": "gross_amount",
+    "confidence": 0.9,
+    "reason": "header 'gross_amount' and values like ['1622.19', '51.87']"
+   },
+   "fiat_currency": {
+    "source": "currency",
+    "confidence": 1.0,
+    "reason": "header 'currency' and values like ['EUR']"
+   }
+  }
+ },
+ "values": {
+  "owner_type": {
+   "LEGAL": "ENTITY",
+   "NATURAL": "INDIVIDUAL"
+  },
+  "entity_type": {
+   "ACTIVE_NFE": "ACTIVE",
+   "EXCLUDED": "EXCLUDED",
+   "PASSIVE_NFE": "PASSIVE"
+  },
+  "asset_class": {
+   "COIN": "CRYPTO_ASSET",
+   "EMT": "SPECIFIED_EMONEY",
+   "STABLE": "STABLECOIN"
+  },
+  "tx_type": {
+   "BUY": "ACQUISITION_FIAT",
+   "CONVERT_IN": "ACQUISITION_CRYPTO",
+   "CONVERT_OUT": "DISPOSAL_CRYPTO",
+   "PAYMENT": "RETAIL_PAYMENT",
+   "SELL": "DISPOSAL_FIAT",
+   "TRANSFER_IN": "TRANSFER_IN",
+   "TRANSFER_OUT": "TRANSFER_OUT"
+  }
+ },
+ "fingerprint": "497d013df014",
+ "validation": {
+  "errors": [
+   "owners.tax_residences <- 'residence_address_country', but 'tax_country' also holds countries and says tax; a person must choose"
+  ],
+  "warnings": [],
+  "ok": false
+ },
+ "proposed_at": "2026-12-13T09:50:00+00:00"
+}

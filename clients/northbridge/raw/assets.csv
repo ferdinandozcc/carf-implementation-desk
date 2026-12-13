@@ -1,0 +1,11 @@
+Coin,CoinName,Class
+BTC,Bitcoin,CRYPTO
+ETH,Ether,CRYPTO
+SOL,Solana,CRYPTO
+USDC,USD Coin,STABLE
+USDT,Tether USD,STABLE
+EURE,Euro e-money token,
+ADA,Cardano,CRYPTO
+DOT,Polkadot,CRYPTO
+LINK,Chainlink,
+XRP,XRP,CRYPTO

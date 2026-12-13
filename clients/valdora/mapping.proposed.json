@@ -1,0 +1,176 @@
+{
+ "client": "valdora",
+ "planner": "offline",
+ "columns": {
+  "owners": {
+   "owner_id": {
+    "source": "customer_id",
+    "confidence": 1.0,
+    "reason": "header 'customer_id' and values like ['V100000', 'V100001']"
+   },
+   "owner_type": {
+    "source": "customer_type",
+    "confidence": 0.77,
+    "reason": "header 'customer_type' and values like ['P', 'L']"
+   },
+   "entity_type": {
+    "source": "entity_status",
+    "confidence": 0.95,
+    "reason": "header 'entity_status' and values like ['active_nfe', 'passive_nfe']"
+   },
+   "full_name": {
+    "source": "name",
+    "confidence": 0.84,
+    "reason": "header 'name' and values like ['Elena Lef\u00e8vre', 'Quarry Labs 1']"
+   },
+   "address_country": {
+    "source": "country",
+    "confidence": 1.0,
+    "reason": "header 'country' and values like ['DE', 'NL']"
+   },
+   "tax_residences": {
+    "source": "residence_for_tax",
+    "confidence": 1.0,
+    "reason": "header 'residence_for_tax' and values like ['DE', 'NL']"
+   },
+   "tins": {
+    "source": "tax_number",
+    "confidence": 0.96,
+    "reason": "header 'tax_number' and values like ['B89727343', '82872478053']"
+   },
+   "no_tin_reason": {
+    "source": "tin_missing_reason",
+    "confidence": 0.87,
+    "reason": "header 'tin_missing_reason' and values like ['NOT_ISSUED']"
+   },
+   "birth_date": {
+    "source": "dob",
+    "confidence": 1.0,
+    "reason": "header 'dob' and values like ['1974-06-26', '1989-10-19']"
+   },
+   "self_cert_signed_on": {
+    "source": "certification_date",
+    "confidence": 1.0,
+    "reason": "header 'certification_date' and values like ['2026-09-15', '2026-07-30']"
+   }
+  },
+  "controlling_persons": {
+   "entity_id": {
+    "source": "customer_id",
+    "confidence": 1.0,
+    "reason": "header 'customer_id' and values like ['V100033', 'V100196']"
+   },
+   "cp_name": {
+    "source": "person_name",
+    "confidence": 0.84,
+    "reason": "header 'person_name' and values like ['Jan Grech', 'Noor Mart\u00edn']"
+   },
+   "cp_residences": {
+    "source": "person_tax_residence",
+    "confidence": 0.82,
+    "reason": "header 'person_tax_residence' and values like ['FR', 'ES']"
+   },
+   "cp_tins": {
+    "source": "person_tax_number",
+    "confidence": 0.96,
+    "reason": "header 'person_tax_number' and values like ['1478871391203', '63500924V']"
+   },
+   "cp_birth_date": {
+    "source": "person_dob",
+    "confidence": 0.76,
+    "reason": "header 'person_dob' and values like ['1981-06-20', '1992-12-07']"
+   }
+  },
+  "assets": {
+   "asset_code": {
+    "source": "token",
+    "confidence": 1.0,
+    "reason": "header 'token' and values like ['BTC', 'ETH']"
+   },
+   "asset_name": {
+    "source": "token_name",
+    "confidence": 0.84,
+    "reason": "header 'token_name' and values like ['Bitcoin', 'Ether']"
+   },
+   "asset_class": {
+    "source": "category",
+    "confidence": 1.0,
+    "reason": "header 'category' and values like ['crypto', 'stablecoin']"
+   }
+  },
+  "transactions": {
+   "tx_id": {
+    "source": "movement_id",
+    "confidence": 1.0,
+    "reason": "header 'movement_id' and values like ['VT500000', 'VT500001']"
+   },
+   "owner_id": {
+    "source": "customer_id",
+    "confidence": 1.0,
+    "reason": "header 'customer_id' and values like ['V100575', 'V100295']"
+   },
+   "tx_date": {
+    "source": "booked_on",
+    "confidence": 1.0,
+    "reason": "header 'booked_on' and values like ['2026-10-17T23:27:00Z', '2026-02-17T20:54:00Z']"
+   },
+   "tx_type": {
+    "source": "movement",
+    "confidence": 1.0,
+    "reason": "header 'movement' and values like ['onramp', 'receive']"
+   },
+   "asset_code": {
+    "source": "token",
+    "confidence": 1.0,
+    "reason": "header 'token' and values like ['SOL', 'BTC']"
+   },
+   "units": {
+    "source": "amount",
+    "confidence": 1.0,
+    "reason": "header 'amount' and values like ['1.592048', '0.013975']"
+   },
+   "fiat_value": {
+    "source": "fiat_equivalent",
+    "confidence": 1.0,
+    "reason": "header 'fiat_equivalent' and values like ['196.47', '694.25']"
+   },
+   "fiat_currency": {
+    "source": "fiat",
+    "confidence": 1.0,
+    "reason": "header 'fiat' and values like ['EUR']"
+   }
+  }
+ },
+ "values": {
+  "owner_type": {
+   "L": "ENTITY",
+   "P": "INDIVIDUAL"
+  },
+  "entity_type": {
+   "active_nfe": "ACTIVE",
+   "excluded": "EXCLUDED",
+   "passive_nfe": "PASSIVE"
+  },
+  "asset_class": {
+   "crypto": "CRYPTO_ASSET",
+   "emoney": "SPECIFIED_EMONEY",
+   "stablecoin": "STABLECOIN"
+  },
+  "tx_type": {
+   "merchant": "RETAIL_PAYMENT",
+   "offramp": "DISPOSAL_FIAT",
+   "onramp": "ACQUISITION_FIAT",
+   "receive": "TRANSFER_IN",
+   "send": "TRANSFER_OUT",
+   "swap_from": "DISPOSAL_CRYPTO",
+   "swap_to": "ACQUISITION_CRYPTO"
+  }
+ },
+ "fingerprint": "b6b7036661ae",
+ "validation": {
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "proposed_at": "2026-12-13T09:49:59+00:00"
+}

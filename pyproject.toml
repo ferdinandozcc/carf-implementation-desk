@@ -1,0 +1,26 @@
+[project]
+name = "carf-implementation-desk"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["pandas>=2.2", "numpy>=1.26", "pyyaml>=6"]
+
+[project.optional-dependencies]
+claude = ["anthropic>=0.40"]
+mcp = ["mcp>=1.2"]
+dev = ["pytest>=8", "ruff>=0.6", "anthropic>=0.40", "mcp>=1.2"]
+
+[tool.setuptools]
+packages = ["desk"]
+
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "PL"]
+ignore = ["PLR0913", "PLR2004", "PLR0912", "PLR0915", "PLC0415", "PLR0911", "PLR0917", "PLW2901"]
+
+[tool.ruff.lint.per-file-ignores]
+"desk/site.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

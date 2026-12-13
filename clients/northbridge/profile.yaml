@@ -1,0 +1,35 @@
+# Fictional client. The name, people and data are invented for this demo.
+name: Northbridge Exchange
+kind: Centralised exchange
+home: GB
+plan:
+  stage: UAT cycle 1
+  uat_cycles_passed: 0
+  uat_weeks: 3
+  throughput: [5, 4, 6, 3, 5, 4, 6, 5]      # points of fixes the client's team closed in each of the last eight weeks
+  owner: Head of Tax Operations
+  milestones:
+    - {name: Kickoff, date: 2026-10-05, done: true}
+    - {name: Data requirements signed, date: 2026-10-30, done: true}
+    - {name: Sandbox load (history to date), date: 2026-11-20, done: true}
+    - {name: UAT cycle 1 sign-off, date: 2027-01-15}
+    - {name: HMRC registration, date: 2027-01-31, regulatory: true}
+    - {name: UAT cycle 2 sign-off, date: 2027-02-26}
+    - {name: Go/no-go, date: 2027-03-05}
+    - {name: First filing, date: 2027-05-31, regulatory: true}
+stakeholders:
+  - {role: Head of Tax Operations, side: business, owns: Sign-off of the data requirements and each UAT cycle}
+  - {role: Head of Data Engineering, side: IT, owns: Exports, the API feed and fixes at the source}
+  - {role: Compliance Officer, side: business, owns: Self-certification collection and user outreach}
+  - {role: Implementation Manager, side: platform, owns: Plan, mapping, UAT, go/no-go and hypercare}
+integration:
+  source_systems: [Matching engine trade store, User and KYC database, Legacy ledger (before March 2026)]
+  history: CSV upload for 1 January 2026 to go-live
+  ongoing: Daily API feed of transactions; user changes by webhook from the KYC system
+  environments: [Sandbox, Production]
+decisions:
+  - {date: 2026-10-14, decision: "History by CSV upload, ongoing by API", why: "The legacy ledger has no API; rebuilding one isn't worth it for nine months of data"}
+  - {date: 2026-11-04, decision: "Fiat values in GBP as booked, not converted", why: "Conversion stays with the reporting platform so rates are consistent across clients"}
+assumptions:
+  - The legacy ledger is read-only after March 2026; nothing new arrives in it.
+  - The KYC database is the source of truth for address and date of birth.
