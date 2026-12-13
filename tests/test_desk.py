@@ -110,3 +110,29 @@ def test_product_asks_need_more_than_one_client():
 def test_every_deadline_has_a_source():
     for cid in data.client_ids():
         assert plan.deadline(cid)["source"]
+
+
+def test_the_claude_planner_asks_again_when_the_model_skips_the_tool(monkeypatch):
+    """Some models refuse a forced tool choice; the planner offers the tool and asks again once if it isn't used."""
+    from types import SimpleNamespace as N
+
+    from desk import llm
+    base = mapping.offline_propose("valdora")
+    cols = [{"table": t, "target": k, "source": v["source"], "confidence": .9, "reason": "test"}
+            for t, c in base["columns"].items() for k, v in c.items()]
+    replies = [N(content=[N(type="text", text="Here is my view.")], usage=N(input_tokens=1, output_tokens=1)),
+               N(content=[N(type="tool_use", id="t1", input={"columns": cols, "values": base["values"],
+                                                              "questions_for_client": []})],
+                 usage=N(input_tokens=1, output_tokens=1))]
+
+    class Fake:
+        class messages:
+            @staticmethod
+            def create(**kw):
+                assert "tool_choice" not in kw
+                return replies.pop(0)
+
+    monkeypatch.setattr(llm, "_client", lambda: Fake)
+    u = llm.Usage()
+    p = llm.propose_mapping("valdora", u)
+    assert mapping.validate("valdora", p)["ok"] and p["attempts"] == 2 and u.retries == 1

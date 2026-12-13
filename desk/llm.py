@@ -60,7 +60,7 @@ that look alike: nationality, citizenship and passport country are not tax resid
 residence either. Read the transaction categories as CARF does: a card spend paid in crypto is a disposal against fiat,
 and a retail payment is a payment to a merchant above USD 50,000. When two columns or two values could both be the
 answer, pick the most likely, lower your confidence, and write the question you would ask the client. Don't invent
-columns. Optional fields with no matching column stay unmapped."""
+columns. Optional fields with no matching column stay unmapped. Always answer by calling the propose_mapping tool."""
 
 
 def _client():
@@ -78,11 +78,19 @@ def propose_mapping(cid: str, usage: Usage) -> dict:
     msgs = [{"role": "user", "content": "Data model:\n" + json.dumps(model) + "\n\nClient files, column -> sample values:\n"
              + json.dumps(files) + "\n\nCode lists:\n" + json.dumps(codes)}]
     c = _client()
-    for attempt in range(2):
-        r = c.messages.create(model=MODEL, max_tokens=4000, system=MAP_SYSTEM, tools=[MAP_TOOL],
-                              tool_choice={"type": "tool", "name": "propose_mapping"}, messages=msgs)
+    for attempt in range(3):
+        # Some models refuse a forced tool_choice, so the tool is offered and the prompt asks for it; a reply
+        # without the tool call is sent back once with that reminder.
+        r = c.messages.create(model=MODEL, max_tokens=6000, system=MAP_SYSTEM, tools=[MAP_TOOL], messages=msgs)
         usage.add(r)
-        call = next(b for b in r.content if b.type == "tool_use")
+        call = next((b for b in r.content if b.type == "tool_use"), None)
+        if call is None:
+            if attempt == 2:
+                raise RuntimeError(f"{MODEL} didn't call propose_mapping")
+            usage.retries += 1
+            msgs += [{"role": "assistant", "content": r.content},
+                     {"role": "user", "content": "Answer by calling the propose_mapping tool, with every field you can map."}]
+            continue
         x = call.input
         prop = {"client": cid, "planner": f"claude:{MODEL}", "columns": {t: {} for t in TABLES},
                 "values": {f: x.get("values", {}).get(f, {}) for _, f in ENUMS},
@@ -92,7 +100,7 @@ def propose_mapping(cid: str, usage: Usage) -> dict:
                 prop["columns"].setdefault(m["table"], {})[m["target"]] = {
                     "source": m["source"], "confidence": m["confidence"], "reason": m["reason"]}
         v = mapping.validate(cid, prop)
-        if v["ok"] or attempt == 1:
+        if v["ok"] or attempt == 2:
             prop["attempts"] = attempt + 1
             return prop
         usage.retries += 1
