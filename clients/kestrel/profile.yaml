@@ -1,0 +1,34 @@
+# Fictional client. The name, people and data are invented for this demo.
+name: Kestrel Brokerage
+kind: Crypto broker
+home: MT
+plan:
+  stage: UAT cycle 2
+  uat_cycles_passed: 1
+  uat_weeks: 2
+  throughput: [6, 4, 7, 5, 6, 3, 5, 6]
+  owner: Finance Director
+  milestones:
+    - {name: Kickoff, date: 2026-09-14, done: true}
+    - {name: Data requirements signed, date: 2026-10-09, done: true}
+    - {name: Sandbox load (history to date), date: 2026-10-30, done: true}
+    - {name: UAT cycle 1 sign-off, date: 2026-11-27, done: true}
+    - {name: UAT cycle 2 sign-off, date: 2027-01-15}
+    - {name: Go/no-go, date: 2027-01-29}
+    - {name: First filing, date: 2027-09-30, regulatory: true}
+stakeholders:
+  - {role: Finance Director, side: business, owns: Sign-off}
+  - {role: Head of Back Office, side: business, owns: Account data, closures and self-certifications}
+  - {role: IT Manager, side: IT, owns: Exports from the order management system}
+  - {role: Implementation Manager, side: platform, owns: Plan, mapping, UAT, go/no-go and hypercare}
+integration:
+  source_systems: [Order management system, Client database, Back-office account closures]
+  history: CSV upload
+  ongoing: API feed of settled orders, daily
+  environments: [Sandbox, Production]
+events:
+  - {date: 2026-12-10, event: "Kestrel sent its export in a new layout (a passport column added, the residence columns renamed). The confirmed mapping lapsed and has to be confirmed again."}
+decisions:
+  - {date: 2026-09-30, decision: "Report on settlement date, not trade date", why: "The order system only stamps settlement; agreed with the client's tax adviser"}
+assumptions:
+  - Closed accounts keep their transactions in scope for the year they were active.

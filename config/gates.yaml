@@ -1,0 +1,48 @@
+# Go-live gates for one client. Computed from the client's mapped data and plan, never typed in.
+# A gate marked blocking stops the go-live; the others are warnings the approver sees.
+gates:
+  - id: G1
+    name: Users have a valid self-certification that passes the reasonableness check
+    metric: owners_valid_self_cert_pct
+    pass_if: ">= 98"
+    blocking: true
+  - id: G2
+    name: Every tax residence has a TIN that passes the format check, or a reason for none
+    metric: owners_tin_ok_or_reason_pct
+    pass_if: ">= 99"
+    blocking: true
+  - id: G3
+    name: Every passive entity has its controlling persons on file
+    metric: passive_entities_complete_pct
+    pass_if: ">= 100"
+    blocking: true
+  - id: G4
+    name: Every transaction belongs to a known user
+    metric: tx_with_known_owner_pct
+    pass_if: ">= 100"
+    blocking: true
+  - id: G5
+    name: Every asset is classified, so it is clear whether it is reported
+    metric: assets_classified_pct
+    pass_if: ">= 100"
+    blocking: true
+  - id: G6
+    name: Transactions carry a fiat value and an ISO date inside the reporting year
+    metric: tx_value_and_date_ok_pct
+    pass_if: ">= 99.5"
+    blocking: true
+  - id: G7
+    name: Two UAT cycles passed and signed off by the client
+    metric: uat_cycles_passed
+    pass_if: ">= 2"
+    blocking: true
+  - id: G8
+    name: A named person confirmed the column mapping
+    metric: mapping_confirmed
+    pass_if: ">= 1"
+    blocking: true
+  - id: G9
+    name: Ready (85% likely) before the cutoff, which already keeps six weeks before the deadline
+    metric: weeks_before_cutoff_p85
+    pass_if: ">= 0"
+    blocking: false

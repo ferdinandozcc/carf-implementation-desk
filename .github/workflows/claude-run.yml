@@ -1,0 +1,30 @@
+name: Claude run
+# On demand: Claude proposes every client's mapping and drafts every note, then runs the mapping evals three times
+# (pass^3). The proposals and the page are pushed to their own branch for review. Nothing is confirmed or approved.
+# Spends model credit, about one or two dollars.
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]"
+      - name: Claude proposes each client's mapping (saved as a proposal; a person confirms it later)
+        run: for c in northbridge valdora kestrel; do python -m desk map "$c" --planner claude || true; done
+      - name: Claude drafts each note, and the run is recorded
+        run: python -m desk claude-run
+      - name: Mapping evals with Claude, three runs per case
+        run: python -m evals.run --planner claude --runs 3 > runs/claude/evals.json
+        continue-on-error: true
+      - run: python -m desk report
+      - name: Push the run to its own branch, for a person to review and merge
+        if: always()
+        run: |
+          git config user.name "claude-run" && git config user.email "claude-run@users.noreply.github.com"
+          git checkout -b "runs/claude-${{ github.run_number }}"
+          git add -f runs/claude clients/*/mapping.proposed.json docs && git commit -qm "Claude run ${{ github.run_number }}: proposals, drafts, evals" && git push -q origin HEAD || true

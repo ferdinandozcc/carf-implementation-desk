@@ -1,0 +1,17 @@
+# First CARF / DAC8 filing for the 2026 reporting year, by the client's home jurisdiction.
+# Dates are from public sources as of December 2026. Check the national rules before relying on them.
+GB:
+  regime: CARF (UK regulations SI 2025/744)
+  registration_by: 2027-01-31
+  first_report_by: 2027-05-31
+  source: "HMRC, Reporting cryptoasset user and transaction data (gov.uk); HMRC IEIM8000050"
+LU:
+  regime: DAC8
+  first_report_by: 2027-06-30
+  source: "EY, Luxembourg to transpose DAC8: report by 30 June each year for the previous year"
+MT:
+  regime: DAC8
+  first_report_by: 2027-09-30
+  source: "KPMG TaxNewsFlash, Malta implementation of DAC8 under CARF (10 July 2026)"
+EU_EXCHANGE:
+  note: "Member states exchange the 2026 data by 30 September 2027 (European Commission, DAC8 page)"

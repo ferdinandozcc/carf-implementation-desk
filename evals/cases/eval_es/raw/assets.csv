@@ -1,0 +1,11 @@
+criptoactivo,nombre_criptoactivo,tipo_activo
+BTC,Bitcoin,CRIPTO
+ETH,Ether,CRIPTO
+SOL,Solana,CRIPTO
+USDC,USD Coin,ESTABLE
+USDT,Tether USD,ESTABLE
+EURE,Euro e-money token,DINERO_ELECTRONICO
+ADA,Cardano,CRIPTO
+DOT,Polkadot,CRIPTO
+LINK,Chainlink,CRIPTO
+XRP,XRP,CRIPTO

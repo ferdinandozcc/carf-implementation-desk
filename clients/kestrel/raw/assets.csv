@@ -1,0 +1,11 @@
+instrument,instrument_name,instrument_type
+BTC,Bitcoin,COIN
+ETH,Ether,COIN
+SOL,Solana,COIN
+USDC,USD Coin,STABLE
+USDT,Tether USD,STABLE
+EURE,Euro e-money token,EMT
+ADA,Cardano,COIN
+DOT,Polkadot,COIN
+LINK,Chainlink,COIN
+XRP,XRP,COIN

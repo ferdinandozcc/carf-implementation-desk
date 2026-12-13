@@ -1,0 +1,15 @@
+# What I'd raise with the product team, after checking what the platform already does. A finding becomes an ask only
+# when it shows up at more than one client. Kept short on purpose.
+requests:
+  tx_date_day_month_format:
+    team: Data ingestion
+    ask: "Reject non-ISO dates at upload with the row numbers, instead of accepting the file and failing later"
+  tx_unknown_owner:
+    team: Data ingestion
+    ask: "Check at upload that every transaction's user exists, and say which users are missing"
+  passive_entity_without_controlling_persons:
+    team: Onboarding product
+    ask: "Ask for controlling persons in the entity questionnaire as soon as the entity says it is passive"
+  address_not_a_residence:
+    team: Onboarding product
+    ask: "Run the reasonableness check against the client's KYC address when the self-certification is collected"

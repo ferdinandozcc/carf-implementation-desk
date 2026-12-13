@@ -1,0 +1,10 @@
+# Planning assumptions for the forecast, agreed with each client at kickoff in a real project.
+# Fixing data at the source is the client team's work: points grow slowly with the number of rows affected.
+source_fix: {base: 2, per_doubling: 0.5}
+# Collecting documents depends on the client's users answering, not on the client team's pace.
+outreach_checks: [self_cert_missing, tin_missing_no_reason, tin_missing_for_a_residence, tin_bad_format, tin_bad_check_digit,
+                  birth_date_missing, address_not_a_residence, passive_entity_without_controlling_persons,
+                  controlling_person_incomplete]
+weekly_response: {alpha: 2, beta: 6}   # share of outstanding users who answer in a week, about 25% on average
+outreach_done_when_left: 0.01          # outreach is done when at most 1% of users are still outstanding
+holiday_weeks: ["2026-12-21", "2026-12-28"]   # weeks starting on these Mondays count as zero

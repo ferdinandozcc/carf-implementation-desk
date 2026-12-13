@@ -1,0 +1,32 @@
+# Fictional client. The name, people and data are invented for this demo.
+name: Valdora Wallet
+kind: Custodial wallet provider
+home: LU
+plan:
+  stage: Data mapping
+  uat_cycles_passed: 0
+  uat_weeks: 3
+  throughput: [2, 3, 1, 2, 3, 2, 1, 2]
+  weekly_response: {alpha: 2, beta: 8}   # wallet users answer in-app requests slower: about 20% a week
+  owner: Compliance Officer
+  milestones:
+    - {name: Kickoff, date: 2026-11-09, done: true}
+    - {name: Data requirements signed, date: 2026-12-18}
+    - {name: Sandbox load (history to date), date: 2027-01-22}
+    - {name: UAT cycle 1 sign-off, date: 2027-03-05}
+    - {name: UAT cycle 2 sign-off, date: 2027-04-16}
+    - {name: Go/no-go, date: 2027-04-30}
+    - {name: First filing, date: 2027-06-30, regulatory: true}
+stakeholders:
+  - {role: Compliance Officer, side: business, owns: Sign-off, and self-certification collection from wallet users}
+  - {role: CTO, side: IT, owns: Exports and the API feed; a team of two engineers}
+  - {role: Implementation Manager, side: platform, owns: Plan, mapping, UAT, go/no-go and hypercare}
+integration:
+  source_systems: [Wallet ledger, Customer database]
+  history: CSV upload
+  ongoing: Weekly CSV upload until the API feed is built (planned for Q2 2027)
+  environments: [Sandbox, Production]
+decisions:
+  - {date: 2026-11-20, decision: "Start with weekly CSV, move to API after the first filing", why: "Two engineers; the filing date matters more than the feed"}
+assumptions:
+  - About one in five outstanding wallet users answers an in-app self-certification request each week.

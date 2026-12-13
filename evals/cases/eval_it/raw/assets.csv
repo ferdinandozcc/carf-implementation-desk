@@ -1,0 +1,11 @@
+cripto_attivita,descrizione,tipologia
+BTC,Bitcoin,CRIPTO
+ETH,Ether,CRIPTO
+SOL,Solana,CRIPTO
+USDC,USD Coin,STABLECOIN
+USDT,Tether USD,STABLECOIN
+EURE,Euro e-money token,MONETA_ELETTRONICA
+ADA,Cardano,CRIPTO
+DOT,Polkadot,CRIPTO
+LINK,Chainlink,CRIPTO
+XRP,XRP,CRIPTO
