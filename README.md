@@ -97,8 +97,14 @@ No API key is needed. With `ANTHROPIC_API_KEY` set, `--planner claude` uses Clau
 The mapping planner has evals graded by code against five known layouts (`evals/run.py`): the three clients, and two
 layouts with Spanish and Italian headers and more users with two tax residences. Two cases need judgement, Kestrel's
 two country columns and Northbridge's `CARD_SPEND` code, which is a disposal against fiat and not a retail payment. The
-offline planner misses both and passes the other three; CI fails if that changes in either direction. Claude runs the
-same evals three times in a row from `.github/workflows/claude-run.yml`.
+offline planner misses both and passes the other three; CI fails if that changes in either direction.
+
+Claude (Sonnet) ran the same evals three times in a row and passed 4 of 5 (`runs/claude/evals.json`). It found both
+traps the offline planner falls into. It missed one code: it read Kestrel's `PAYMENT` as a disposal against fiat, and
+in the same proposal asked the client what the code covers. The client uses it for merchant payments, so the person
+confirming the mapping corrected it, and the desk now flags the 205 of them that sit below the USD 50,000 threshold.
+Its three mapping proposals passed the validator on the first attempt, its three notes passed the grounding check, and
+the whole run cost about 1.20 USD (`runs/claude/summary.json`).
 
 A mapping is confirmed by a person, either on the command line or from the Confirm mapping workflow in the Actions tab,
 which records the GitHub account that ran it. The coding agent that built this repo can't do it: `CLAUDE.md` lists the
