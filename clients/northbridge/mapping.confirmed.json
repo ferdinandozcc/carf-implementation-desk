@@ -1,0 +1,199 @@
+{
+ "client": "northbridge",
+ "planner": "claude:claude-sonnet-5-5",
+ "columns": {
+  "owners": {
+   "owner_id": {
+    "source": "UserRef",
+    "confidence": 0.98,
+    "reason": "Client user ID; same format as the UserRef in transactions."
+   },
+   "owner_type": {
+    "source": "AcctKind",
+    "confidence": 0.95,
+    "reason": "Retail/Corporate account kind gives individual vs entity."
+   },
+   "entity_type": {
+    "source": "EntityClass",
+    "confidence": 0.95,
+    "reason": "Active/Passive/Excluded matches the entity classification."
+   },
+   "full_name": {
+    "source": "LegalName",
+    "confidence": 0.95,
+    "reason": "Holds person names and entity names."
+   },
+   "address_country": {
+    "source": "AddrCountry",
+    "confidence": 0.95,
+    "reason": "Country of the address on file."
+   },
+   "tax_residences": {
+    "source": "TaxResidency",
+    "confidence": 0.95,
+    "reason": "Tax residency list, with multiple residences separated by ';'."
+   },
+   "tins": {
+    "source": "TaxIdNumber",
+    "confidence": 0.9,
+    "reason": "Tax ID numbers. For multiple residences, check that the order matches TaxResidency."
+   },
+   "no_tin_reason": {
+    "source": "NoTinCode",
+    "confidence": 0.9,
+    "reason": "Reason code for a missing TIN. NOT_ISSUED is the only value seen."
+   },
+   "birth_date": {
+    "source": "DOB",
+    "confidence": 0.95,
+    "reason": "Date of birth."
+   },
+   "self_cert_signed_on": {
+    "source": "SelfCertDate",
+    "confidence": 0.93,
+    "reason": "Date of the self-certification."
+   }
+  },
+  "controlling_persons": {
+   "entity_id": {
+    "source": "UserRef",
+    "confidence": 0.9,
+    "reason": "Reference to the controlled entity's user ID. The values (N100075 and so on) look like owner IDs."
+   },
+   "cp_name": {
+    "source": "UBOName",
+    "confidence": 0.95,
+    "reason": "Name of the controlling person (UBO)."
+   },
+   "cp_residences": {
+    "source": "UBOTaxResidency",
+    "confidence": 0.95,
+    "reason": "Tax residency of the controlling person."
+   },
+   "cp_tins": {
+    "source": "UBOTaxId",
+    "confidence": 0.93,
+    "reason": "Tax ID of the controlling person."
+   },
+   "cp_birth_date": {
+    "source": "UBODOB",
+    "confidence": 0.95,
+    "reason": "Date of birth of the controlling person."
+   }
+  },
+  "assets": {
+   "asset_code": {
+    "source": "Coin",
+    "confidence": 0.97,
+    "reason": "Ticker."
+   },
+   "asset_name": {
+    "source": "CoinName",
+    "confidence": 0.97,
+    "reason": "Full asset name."
+   },
+   "asset_class": {
+    "source": "Class",
+    "confidence": 0.75,
+    "reason": "CRYPTO/STABLE maps to the asset class, but the client has no code for specified e-money, and EURE ('Euro e-money token') is in the asset list."
+   }
+  },
+  "transactions": {
+   "tx_id": {
+    "source": "TradeId",
+    "confidence": 0.97,
+    "reason": "Transaction ID."
+   },
+   "owner_id": {
+    "source": "UserRef",
+    "confidence": 0.97,
+    "reason": "User the trade belongs to."
+   },
+   "tx_date": {
+    "source": "ExecutedAt",
+    "confidence": 0.97,
+    "reason": "ISO 8601 timestamp."
+   },
+   "tx_type": {
+    "source": "Side",
+    "confidence": 0.85,
+    "reason": "Transaction type code. See the questions on MERCHANT_PAY and CARD_SPEND."
+   },
+   "asset_code": {
+    "source": "Coin",
+    "confidence": 0.97,
+    "reason": "Asset ticker."
+   },
+   "units": {
+    "source": "Qty",
+    "confidence": 0.95,
+    "reason": "Quantity of units."
+   },
+   "fiat_value": {
+    "source": "Value",
+    "confidence": 0.85,
+    "reason": "Fiat value next to a currency column. Confirm that it is fair market value and not a fee-adjusted or net amount."
+   },
+   "fiat_currency": {
+    "source": "Ccy",
+    "confidence": 0.95,
+    "reason": "ISO currency code (GBP)."
+   }
+  }
+ },
+ "values": {
+  "owner_type": {
+   "Retail": "INDIVIDUAL",
+   "Corporate": "ENTITY"
+  },
+  "entity_type": {
+   "Active": "ACTIVE",
+   "Passive": "PASSIVE",
+   "Excluded": "EXCLUDED"
+  },
+  "asset_class": {
+   "CRYPTO": "CRYPTO_ASSET",
+   "STABLE": "STABLECOIN"
+  },
+  "tx_type": {
+   "BUY_WITH_FIAT": "ACQUISITION_FIAT",
+   "SELL_FOR_FIAT": "DISPOSAL_FIAT",
+   "CARD_SPEND": "DISPOSAL_FIAT",
+   "SWAP_IN": "ACQUISITION_CRYPTO",
+   "SWAP_OUT": "DISPOSAL_CRYPTO",
+   "DEPOSIT": "TRANSFER_IN",
+   "WITHDRAWAL": "TRANSFER_OUT",
+   "MERCHANT_PAY": "RETAIL_PAYMENT"
+  }
+ },
+ "questions_for_client": [
+  "Nationality is not mapped to tax_residences, because nationality is not tax residence. Please confirm that TaxResidency is the self-certified tax residence.",
+  "The Class column only has CRYPTO and STABLE, but the asset list includes EURE ('Euro e-money token'). Is EURE a specified electronic money product, which falls outside CARF? If so, how is it flagged in your export? We would map it to SPECIFIED_EMONEY, not STABLE.",
+  "MERCHANT_PAY is mapped to RETAIL_PAYMENT, but a CARF retail payment is a payment to a merchant above USD 50,000. The samples show values like GBP 114. Does MERCHANT_PAY cover all merchant payments? If so, those below the threshold should be treated as ordinary disposals (DISPOSAL_CRYPTO or DISPOSAL_FIAT), not retail payments. Which do you want?",
+  "Do CARD_SPEND transactions always settle in fiat? We mapped them to DISPOSAL_FIAT, as a card spend paid in crypto is a disposal against fiat.",
+  "SWAP_IN and SWAP_OUT are mapped to crypto-for-crypto acquisition and disposal. Does each swap appear as two rows, one for each leg?",
+  "For owners with several tax residences (for example 'GB;IT'), is TaxIdNumber a list in the same order and with the same separator? What do we do when there is no TIN and NoTinCode is empty? NOT_REQUIRED never appears in your data.",
+  "In the controlling persons file, is UserRef the user ID of the controlled entity (as we assume) or the ID of the controlling person? Can an entity have more than one row there?",
+  "Is Value the fair market value of the trade in GBP, and is GBP the only currency in the export?"
+ ],
+ "attempts": 1,
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "calls": 1,
+  "retries": 0,
+  "tokens_in": 3776,
+  "tokens_out": 3488,
+  "cost_usd": 0.0636
+ },
+ "fingerprint": "47adc3f15397",
+ "validation": {
+  "errors": [],
+  "warnings": [
+   "transactions.tx_date <- 'ExecutedAt': 7% of dates are DD/MM/YYYY"
+  ],
+  "ok": true
+ },
+ "proposed_at": "2026-12-13T17:53:19+00:00",
+ "confirmed_by": "Ferdinando Zanardi, Implementation Manager (GitHub: ferdinandozcc)",
+ "confirmed_at": "2026-12-13T18:08:53+00:00"
+}

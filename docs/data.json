@@ -1,6 +1,6 @@
 {
  "today": "2026-12-13",
- "built_at": "2026-12-13T17:59:32+00:00",
+ "built_at": "2026-12-13T18:08:56+00:00",
  "clients": {
   "kestrel": {
    "id": "kestrel",
@@ -1371,8 +1371,8 @@
    },
    "readiness": {
     "client": "northbridge",
-    "mapping": "proposed",
-    "mapping_confirmed_by": null,
+    "mapping": "confirmed",
+    "mapping_confirmed_by": "Ferdinando Zanardi, Implementation Manager (GitHub: ferdinandozcc)",
     "blocked_by_mapping": [],
     "findings": [
      {
@@ -1657,10 +1657,10 @@
     {
      "id": "G8",
      "name": "A named person confirmed the column mapping",
-     "value": 0,
+     "value": 1,
      "pass_if": ">= 1",
      "blocking": true,
-     "status": "fail"
+     "status": "pass"
     },
     {
      "id": "G9",
@@ -1818,9 +1818,9 @@
     }
    ],
    "mapping": {
-    "status": "proposed",
+    "status": "confirmed",
     "planner": "claude:claude-sonnet-5-5",
-    "confirmed_by": null,
+    "confirmed_by": "Ferdinando Zanardi, Implementation Manager (GitHub: ferdinandozcc)",
     "validation": {
      "errors": [],
      "warnings": [
@@ -2006,8 +2006,8 @@
    },
    "requirements": {
     "client": "Northbridge Exchange",
-    "mapping_status": "proposed",
-    "confirmed_by": null,
+    "mapping_status": "confirmed",
+    "confirmed_by": "Ferdinando Zanardi, Implementation Manager (GitHub: ferdinandozcc)",
     "integration": {
      "source_systems": [
       "Matching engine trade store",
