@@ -1,0 +1,204 @@
+{
+ "mapping": {
+  "client": "valdora",
+  "planner": "claude:claude-sonnet-5-5",
+  "columns": {
+   "owners": {
+    "owner_id": {
+     "source": "customer_id",
+     "confidence": 0.98,
+     "reason": "Client's own user ID"
+    },
+    "owner_type": {
+     "source": "customer_type",
+     "confidence": 0.9,
+     "reason": "Codes P/L correspond to individual/legal entity"
+    },
+    "entity_type": {
+     "source": "entity_status",
+     "confidence": 0.95,
+     "reason": "Values active_nfe/passive_nfe/excluded match the entity classification"
+    },
+    "full_name": {
+     "source": "name",
+     "confidence": 0.97,
+     "reason": "Name of the individual or entity"
+    },
+    "address_country": {
+     "source": "country",
+     "confidence": 0.85,
+     "reason": "Plain 'country' beside a separate tax residence column is the KYC address country"
+    },
+    "tax_residences": {
+     "source": "residence_for_tax",
+     "confidence": 0.93,
+     "reason": "Explicit tax residence column; citizenship and address country are not tax residence"
+    },
+    "tins": {
+     "source": "tax_number",
+     "confidence": 0.93,
+     "reason": "Tax identification number"
+    },
+    "no_tin_reason": {
+     "source": "tin_missing_reason",
+     "confidence": 0.97,
+     "reason": "Reason the TIN is missing"
+    },
+    "birth_date": {
+     "source": "dob",
+     "confidence": 0.97,
+     "reason": "Date of birth"
+    },
+    "self_cert_signed_on": {
+     "source": "certification_date",
+     "confidence": 0.8,
+     "reason": "Most likely the self-certification signature date; some sample dates are later in 2026, so confirm"
+    }
+   },
+   "controlling_persons": {
+    "entity_id": {
+     "source": "customer_id",
+     "confidence": 0.9,
+     "reason": "ID of the entity controlled; matches owner IDs in the owners file"
+    },
+    "cp_name": {
+     "source": "person_name",
+     "confidence": 0.97,
+     "reason": "Name of the controlling person"
+    },
+    "cp_residences": {
+     "source": "person_tax_residence",
+     "confidence": 0.95,
+     "reason": "Tax residence of the person"
+    },
+    "cp_tins": {
+     "source": "person_tax_number",
+     "confidence": 0.95,
+     "reason": "Tax number of the person"
+    },
+    "cp_birth_date": {
+     "source": "person_dob",
+     "confidence": 0.97,
+     "reason": "Date of birth"
+    }
+   },
+   "assets": {
+    "asset_code": {
+     "source": "token",
+     "confidence": 0.97,
+     "reason": "Ticker"
+    },
+    "asset_name": {
+     "source": "token_name",
+     "confidence": 0.97,
+     "reason": "Full name"
+    },
+    "asset_class": {
+     "source": "category",
+     "confidence": 0.95,
+     "reason": "Asset category: crypto, stablecoin or emoney"
+    }
+   },
+   "transactions": {
+    "tx_id": {
+     "source": "movement_id",
+     "confidence": 0.97,
+     "reason": "Transaction ID"
+    },
+    "owner_id": {
+     "source": "customer_id",
+     "confidence": 0.97,
+     "reason": "User of the transaction"
+    },
+    "tx_date": {
+     "source": "booked_on",
+     "confidence": 0.95,
+     "reason": "ISO 8601 timestamp"
+    },
+    "tx_type": {
+     "source": "movement",
+     "confidence": 0.9,
+     "reason": "Movement type code"
+    },
+    "asset_code": {
+     "source": "token",
+     "confidence": 0.97,
+     "reason": "Asset ticker"
+    },
+    "units": {
+     "source": "amount",
+     "confidence": 0.92,
+     "reason": "Number of units of the token"
+    },
+    "fiat_value": {
+     "source": "fiat_equivalent",
+     "confidence": 0.95,
+     "reason": "Fiat fair market value"
+    },
+    "fiat_currency": {
+     "source": "fiat",
+     "confidence": 0.95,
+     "reason": "Currency code of the fiat value"
+    }
+   }
+  },
+  "values": {
+   "owner_type": {
+    "P": "INDIVIDUAL",
+    "L": "ENTITY"
+   },
+   "entity_type": {
+    "active_nfe": "ACTIVE",
+    "passive_nfe": "PASSIVE",
+    "excluded": "EXCLUDED"
+   },
+   "asset_class": {
+    "crypto": "CRYPTO_ASSET",
+    "stablecoin": "STABLECOIN",
+    "emoney": "SPECIFIED_EMONEY"
+   },
+   "tx_type": {
+    "onramp": "ACQUISITION_FIAT",
+    "offramp": "DISPOSAL_FIAT",
+    "swap_to": "ACQUISITION_CRYPTO",
+    "swap_from": "DISPOSAL_CRYPTO",
+    "receive": "TRANSFER_IN",
+    "send": "TRANSFER_OUT",
+    "merchant": "RETAIL_PAYMENT"
+   }
+  },
+  "questions_for_client": [
+   "Does 'merchant' cover card spend paid in crypto (a disposal against fiat) or only payments to merchants? I mapped it to RETAIL_PAYMENT, but a card spend should be DISPOSAL_FIAT, and a retail payment is only reportable above USD 50,000. Is there a field that separates card spend from merchant payments, or an amount threshold you apply?",
+   "Can you confirm that customer_type 'P' means a natural person and 'L' a legal entity?",
+   "Is 'country' the residence address on file from KYC? I did not use 'citizenship', because it is not tax residence.",
+   "Does certification_date hold the date the self-certification was signed? Some sample dates are late in 2026, so please check they are not due dates or expiry dates.",
+   "When someone has several tax residences, how are residences and TINs stored in one cell (delimiter and order)? The samples show one value per row.",
+   "In the controlling persons file, does customer_id identify the controlled entity and not the person? Is there a separate ID for the person?",
+   "The assets list has EURE, an e-money token, and the transactions use it. Should its transactions be left out of the report as specified e-money? The transaction file has no sign for fiat_equivalent. It is in EUR, so the USD 50,000 retail threshold needs a conversion."
+  ],
+  "attempts": 1,
+  "usage": {
+   "model": "claude-sonnet-5-5",
+   "calls": 1,
+   "retries": 0,
+   "tokens_in": 3648,
+   "tokens_out": 3143,
+   "cost_usd": 0.0581
+  },
+  "fingerprint": "b6b7036661ae",
+  "validation": {
+   "errors": [],
+   "warnings": [],
+   "ok": true
+  },
+  "proposed_at": "2026-12-13T17:53:39+00:00"
+ },
+ "note": {
+  "text": "**Subject: Valdora Wallet weekly update: data mapping at risk, record fixes needed this week**\n\nHello,\n\nData mapping is moving, and nothing is blocking the mapping work itself. We're still marking the project **at risk** for the DAC8 deadline of 30 June 2027. We put the chance of finishing on time at 68%. At 85% confidence, your data would be ready by 30 May 2027, which is later than our cutoff of 19 May 2027. Closing the gaps below is the best way to close that distance.\n\n**What your team needs to do this week (Compliance Officer to lead):**\n\n- **Get signed self-certifications (80 records).** These customers have no signed self-certification on file. Examples: V100020, V100026, V100047.\n- **Provide a tax identification number, or the reason there isn't one (47 records).** Each of these has neither. Examples: V100000, V100001, V100005.\n- **Add controlling persons for passive entities (14 records).** These entities have no controlling persons on file, and the controlling persons are the ones who get reported. Examples: V100002, V100090, V100099.\n\n**Coming up:** our next milestone is getting the data requirements signed, targeted for 18 December 2026.\n\nIf any of these records are unclear, or you'd like to talk through the fastest way to collect the missing items, just reply and we'll set up a time.\n\nWarm regards,\nImplementation Manager",
+  "grounding": {
+   "passed": true,
+   "ungrounded_numbers": [],
+   "ungrounded_dates": []
+  }
+ }
+}

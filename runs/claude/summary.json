@@ -1,0 +1,59 @@
+{
+ "ran_at": "2026-12-13T17:54:36+00:00",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "calls": 8,
+  "retries": 2,
+  "tokens_in": 14551,
+  "tokens_out": 14118,
+  "cost_usd": 0.2554
+ },
+ "clients": {
+  "kestrel": {
+   "mapping_ok": true,
+   "attempts": 1,
+   "mapping_errors": [],
+   "questions_for_client": [
+    "What does the PAYMENT order kind cover? I mapped it to DISPOSAL_FIAT, assuming card spend paid in crypto. If it includes payments to merchants above USD 50,000, those must be RETAIL_PAYMENT. How can we tell the two apart?",
+    "The owners file has one tax_country column. How do you export clients with more than one tax residence (several rows, or a delimited list)? And is the TIN column aligned with each residence?",
+    "Is the EMT instrument type (e.g. EURE, Euro e-money token) a specified electronic money product, and so outside CARF? Or is it a crypto-asset that should be reported?",
+    "Is crs_carf_cert_date the date the client signed the self-certification? Several sample dates fall late in 2026.",
+    "Is settlement_date the date of the transaction itself, or is there a separate trade or execution date?",
+    "Is gross_amount the fair market value of the transaction in EUR, and is it before or after fees?",
+    "Which date of birth should we use for LEGAL entities? The TIN and birth date columns may be empty for them."
+   ],
+   "note_grounded": true
+  },
+  "northbridge": {
+   "mapping_ok": true,
+   "attempts": 1,
+   "mapping_errors": [],
+   "questions_for_client": [
+    "Nationality is not mapped to tax_residences, because nationality is not tax residence. Please confirm that TaxResidency is the self-certified tax residence.",
+    "The Class column only has CRYPTO and STABLE, but the asset list includes EURE ('Euro e-money token'). Is EURE a specified electronic money product, which falls outside CARF? If so, how is it flagged in your export? We would map it to SPECIFIED_EMONEY, not STABLE.",
+    "MERCHANT_PAY is mapped to RETAIL_PAYMENT, but a CARF retail payment is a payment to a merchant above USD 50,000. The samples show values like GBP 114. Does MERCHANT_PAY cover all merchant payments? If so, those below the threshold should be treated as ordinary disposals (DISPOSAL_CRYPTO or DISPOSAL_FIAT), not retail payments. Which do you want?",
+    "Do CARD_SPEND transactions always settle in fiat? We mapped them to DISPOSAL_FIAT, as a card spend paid in crypto is a disposal against fiat.",
+    "SWAP_IN and SWAP_OUT are mapped to crypto-for-crypto acquisition and disposal. Does each swap appear as two rows, one for each leg?",
+    "For owners with several tax residences (for example 'GB;IT'), is TaxIdNumber a list in the same order and with the same separator? What do we do when there is no TIN and NoTinCode is empty? NOT_REQUIRED never appears in your data.",
+    "In the controlling persons file, is UserRef the user ID of the controlled entity (as we assume) or the ID of the controlling person? Can an entity have more than one row there?",
+    "Is Value the fair market value of the trade in GBP, and is GBP the only currency in the export?"
+   ],
+   "note_grounded": true
+  },
+  "valdora": {
+   "mapping_ok": true,
+   "attempts": 1,
+   "mapping_errors": [],
+   "questions_for_client": [
+    "Does 'merchant' cover card spend paid in crypto (a disposal against fiat) or only payments to merchants? I mapped it to RETAIL_PAYMENT, but a card spend should be DISPOSAL_FIAT, and a retail payment is only reportable above USD 50,000. Is there a field that separates card spend from merchant payments, or an amount threshold you apply?",
+    "Can you confirm that customer_type 'P' means a natural person and 'L' a legal entity?",
+    "Is 'country' the residence address on file from KYC? I did not use 'citizenship', because it is not tax residence.",
+    "Does certification_date hold the date the self-certification was signed? Some sample dates are late in 2026, so please check they are not due dates or expiry dates.",
+    "When someone has several tax residences, how are residences and TINs stored in one cell (delimiter and order)? The samples show one value per row.",
+    "In the controlling persons file, does customer_id identify the controlled entity and not the person? Is there a separate ID for the person?",
+    "The assets list has EURE, an e-money token, and the transactions use it. Should its transactions be left out of the report as specified e-money? The transaction file has no sign for fiat_equivalent. It is in EUR, so the USD 50,000 retail threshold needs a conversion."
+   ],
+   "note_grounded": true
+  }
+ }
+}

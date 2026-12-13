@@ -1,178 +1,194 @@
 {
  "client": "kestrel",
- "planner": "offline",
+ "planner": "claude:claude-sonnet-5-5",
  "columns": {
   "owners": {
    "owner_id": {
     "source": "client_no",
-    "confidence": 1.0,
-    "reason": "header 'client_no' and values like ['K100000', 'K100001']"
+    "confidence": 0.97,
+    "reason": "Client's own user number; same key used in transactions and controlling persons."
    },
    "owner_type": {
     "source": "client_category",
-    "confidence": 1.0,
-    "reason": "header 'client_category' and values like ['NATURAL', 'LEGAL']"
+    "confidence": 0.95,
+    "reason": "NATURAL/LEGAL maps to individual/entity."
    },
    "entity_type": {
     "source": "crs_carf_class",
-    "confidence": 0.83,
-    "reason": "header 'crs_carf_class' and values like ['ACTIVE_NFE', 'EXCLUDED']"
+    "confidence": 0.95,
+    "reason": "CRS/CARF classification: active, passive, excluded."
    },
    "full_name": {
     "source": "client_name",
-    "confidence": 0.68,
-    "reason": "header 'client_name' and values like ['Tom\u00e1s Hoffmann', 'Marco Weber']"
+    "confidence": 0.97,
+    "reason": "Name of the client."
    },
    "address_country": {
-    "source": "tax_country",
-    "confidence": 0.98,
-    "reason": "header 'tax_country' and values like ['MT', 'IT']"
+    "source": "residence_address_country",
+    "confidence": 0.95,
+    "reason": "Residence address country on file."
    },
    "tax_residences": {
-    "source": "residence_address_country",
-    "confidence": 0.83,
-    "reason": "header 'residence_address_country' and values like ['MT', 'IT']"
+    "source": "tax_country",
+    "confidence": 0.85,
+    "reason": "Tax country from self-certification. Passport country and address country are not tax residence. The column holds a single country, so additional residences may be missing."
    },
    "tins": {
     "source": "tin",
-    "confidence": 0.96,
-    "reason": "header 'tin' and values like ['3141203M', 'CVVCPB93E26V799F']"
+    "confidence": 0.93,
+    "reason": "Taxpayer identification number."
    },
    "no_tin_reason": {
     "source": "tin_exemption",
-    "confidence": 1.0,
-    "reason": "header 'tin_exemption' and values like ['NOT_ISSUED']"
+    "confidence": 0.9,
+    "reason": "Reason code for a missing TIN; NOT_ISSUED."
    },
    "birth_date": {
     "source": "date_of_birth",
-    "confidence": 0.86,
-    "reason": "header 'date_of_birth' and values like ['1959-09-19', '1971-08-07']"
+    "confidence": 0.97,
+    "reason": "Date of birth."
    },
    "self_cert_signed_on": {
     "source": "crs_carf_cert_date",
-    "confidence": 0.67,
-    "reason": "header 'crs_carf_cert_date' and values like ['2026-01-29', '2026-04-10']"
+    "confidence": 0.85,
+    "reason": "Date of the CRS/CARF self-certification. Some sample dates fall late in 2026, so the date may be a different one (e.g. a validity or capture date)."
    }
   },
   "controlling_persons": {
    "entity_id": {
     "source": "client_no",
-    "confidence": 1.0,
-    "reason": "header 'client_no' and values like ['K100044', 'K100056']"
+    "confidence": 0.9,
+    "reason": "Client number of the entity that the person controls."
    },
    "cp_name": {
     "source": "controller_name",
-    "confidence": 0.84,
-    "reason": "header 'controller_name' and values like ['Sofia Ramos', 'Carmen Bakker']"
+    "confidence": 0.97,
+    "reason": "Name of the controller."
    },
    "cp_residences": {
     "source": "controller_tax_country",
-    "confidence": 1.0,
-    "reason": "header 'controller_tax_country' and values like ['MT', 'NL']"
+    "confidence": 0.9,
+    "reason": "Tax country of the controller."
    },
    "cp_tins": {
     "source": "controller_tin",
-    "confidence": 0.62,
-    "reason": "header 'controller_tin' and values like ['7619106M', '050440846']"
+    "confidence": 0.93,
+    "reason": "Controller's TIN."
    },
    "cp_birth_date": {
     "source": "controller_dob",
-    "confidence": 0.66,
-    "reason": "header 'controller_dob' and values like ['1966-12-28', '1951-10-15']"
+    "confidence": 0.97,
+    "reason": "Controller's date of birth."
    }
   },
   "assets": {
    "asset_code": {
     "source": "instrument",
-    "confidence": 1.0,
-    "reason": "header 'instrument' and values like ['BTC', 'ETH']"
+    "confidence": 0.97,
+    "reason": "Ticker used by the client."
    },
    "asset_name": {
     "source": "instrument_name",
-    "confidence": 0.84,
-    "reason": "header 'instrument_name' and values like ['Bitcoin', 'Ether']"
+    "confidence": 0.97,
+    "reason": "Full name of the asset."
    },
    "asset_class": {
     "source": "instrument_type",
-    "confidence": 0.72,
-    "reason": "header 'instrument_type' and values like ['COIN', 'STABLE']"
+    "confidence": 0.85,
+    "reason": "COIN/STABLE/EMT classification of the instrument."
    }
   },
   "transactions": {
    "tx_id": {
     "source": "order_ref",
-    "confidence": 1.0,
-    "reason": "header 'order_ref' and values like ['KT500000', 'KT500001']"
+    "confidence": 0.95,
+    "reason": "Unique order reference."
    },
    "owner_id": {
     "source": "client_no",
-    "confidence": 1.0,
-    "reason": "header 'client_no' and values like ['K100295', 'K100485']"
+    "confidence": 0.95,
+    "reason": "Client number of the user."
    },
    "tx_date": {
     "source": "settlement_date",
-    "confidence": 1.0,
-    "reason": "header 'settlement_date' and values like ['2026-11-25T07:02:00Z', '2026-02-05T20:53:00Z']"
+    "confidence": 0.8,
+    "reason": "Only timestamp column, ISO 8601. It is a settlement date, not necessarily the trade date."
    },
    "tx_type": {
     "source": "order_kind",
-    "confidence": 0.88,
-    "reason": "header 'order_kind' and values like ['BUY', 'SELL']"
+    "confidence": 0.8,
+    "reason": "Order type code. The PAYMENT code is ambiguous."
    },
    "asset_code": {
     "source": "instrument",
-    "confidence": 1.0,
-    "reason": "header 'instrument' and values like ['ETH', 'BTC']"
+    "confidence": 0.97,
+    "reason": "Instrument ticker."
    },
    "units": {
     "source": "quantity",
-    "confidence": 1.0,
-    "reason": "header 'quantity' and values like ['0.629156', '0.000991']"
+    "confidence": 0.95,
+    "reason": "Quantity of crypto-asset units."
    },
    "fiat_value": {
     "source": "gross_amount",
-    "confidence": 0.9,
-    "reason": "header 'gross_amount' and values like ['1622.19', '51.87']"
+    "confidence": 0.85,
+    "reason": "Fiat amount of the order. Unclear whether it is fair market value or includes fees."
    },
    "fiat_currency": {
     "source": "currency",
-    "confidence": 1.0,
-    "reason": "header 'currency' and values like ['EUR']"
+    "confidence": 0.95,
+    "reason": "ISO currency code, EUR."
    }
   }
  },
  "values": {
   "owner_type": {
-   "LEGAL": "ENTITY",
-   "NATURAL": "INDIVIDUAL"
+   "NATURAL": "INDIVIDUAL",
+   "LEGAL": "ENTITY"
   },
   "entity_type": {
    "ACTIVE_NFE": "ACTIVE",
-   "EXCLUDED": "EXCLUDED",
-   "PASSIVE_NFE": "PASSIVE"
+   "PASSIVE_NFE": "PASSIVE",
+   "EXCLUDED": "EXCLUDED"
   },
   "asset_class": {
    "COIN": "CRYPTO_ASSET",
-   "EMT": "SPECIFIED_EMONEY",
-   "STABLE": "STABLECOIN"
+   "STABLE": "STABLECOIN",
+   "EMT": "SPECIFIED_EMONEY"
   },
   "tx_type": {
    "BUY": "ACQUISITION_FIAT",
+   "SELL": "DISPOSAL_FIAT",
    "CONVERT_IN": "ACQUISITION_CRYPTO",
    "CONVERT_OUT": "DISPOSAL_CRYPTO",
-   "PAYMENT": "RETAIL_PAYMENT",
-   "SELL": "DISPOSAL_FIAT",
    "TRANSFER_IN": "TRANSFER_IN",
-   "TRANSFER_OUT": "TRANSFER_OUT"
+   "TRANSFER_OUT": "TRANSFER_OUT",
+   "PAYMENT": "DISPOSAL_FIAT"
   }
+ },
+ "questions_for_client": [
+  "What does the PAYMENT order kind cover? I mapped it to DISPOSAL_FIAT, assuming card spend paid in crypto. If it includes payments to merchants above USD 50,000, those must be RETAIL_PAYMENT. How can we tell the two apart?",
+  "The owners file has one tax_country column. How do you export clients with more than one tax residence (several rows, or a delimited list)? And is the TIN column aligned with each residence?",
+  "Is the EMT instrument type (e.g. EURE, Euro e-money token) a specified electronic money product, and so outside CARF? Or is it a crypto-asset that should be reported?",
+  "Is crs_carf_cert_date the date the client signed the self-certification? Several sample dates fall late in 2026.",
+  "Is settlement_date the date of the transaction itself, or is there a separate trade or execution date?",
+  "Is gross_amount the fair market value of the transaction in EUR, and is it before or after fees?",
+  "Which date of birth should we use for LEGAL entities? The TIN and birth date columns may be empty for them."
+ ],
+ "attempts": 1,
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "calls": 1,
+  "retries": 0,
+  "tokens_in": 3755,
+  "tokens_out": 3303,
+  "cost_usd": 0.0608
  },
  "fingerprint": "497d013df014",
  "validation": {
-  "errors": [
-   "owners.tax_residences <- 'residence_address_country', but 'tax_country' also holds countries and says tax; a person must choose"
-  ],
+  "errors": [],
   "warnings": [],
-  "ok": false
+  "ok": true
  },
- "proposed_at": "2026-12-13T09:50:00+00:00"
+ "proposed_at": "2026-12-13T17:53:59+00:00"
 }

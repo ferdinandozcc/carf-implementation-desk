@@ -1,0 +1,167 @@
+{
+ "planner": "claude",
+ "runs_per_case": 3,
+ "passed": 4,
+ "of": 5,
+ "cases": {
+  "northbridge": {
+   "passed_all_runs": true,
+   "runs": [
+    {
+     "case": "northbridge",
+     "passed": true,
+     "validator_ok": true,
+     "wrong_columns": [],
+     "fell_for_trap": false,
+     "wrong_codes": []
+    },
+    {
+     "case": "northbridge",
+     "passed": true,
+     "validator_ok": true,
+     "wrong_columns": [],
+     "fell_for_trap": false,
+     "wrong_codes": []
+    },
+    {
+     "case": "northbridge",
+     "passed": true,
+     "validator_ok": true,
+     "wrong_columns": [],
+     "fell_for_trap": false,
+     "wrong_codes": []
+    }
+   ]
+  },
+  "valdora": {
+   "passed_all_runs": true,
+   "runs": [
+    {
+     "case": "valdora",
+     "passed": true,
+     "validator_ok": true,
+     "wrong_columns": [],
+     "fell_for_trap": false,
+     "wrong_codes": []
+    },
+    {
+     "case": "valdora",
+     "passed": true,
+     "validator_ok": true,
+     "wrong_columns": [],
+     "fell_for_trap": false,
+     "wrong_codes": []
+    },
+    {
+     "case": "valdora",
+     "passed": true,
+     "validator_ok": true,
+     "wrong_columns": [],
+     "fell_for_trap": false,
+     "wrong_codes": []
+    }
+   ]
+  },
+  "kestrel": {
+   "passed_all_runs": false,
+   "runs": [
+    {
+     "case": "kestrel",
+     "passed": false,
+     "validator_ok": true,
+     "wrong_columns": [],
+     "fell_for_trap": false,
+     "wrong_codes": [
+      "tx_type: PAYMENT -> DISPOSAL_FIAT"
+     ]
+    },
+    {
+     "case": "kestrel",
+     "passed": false,
+     "validator_ok": true,
+     "wrong_columns": [],
+     "fell_for_trap": false,
+     "wrong_codes": [
+      "tx_type: PAYMENT -> DISPOSAL_FIAT"
+     ]
+    },
+    {
+     "case": "kestrel",
+     "passed": false,
+     "validator_ok": true,
+     "wrong_columns": [],
+     "fell_for_trap": false,
+     "wrong_codes": [
+      "tx_type: PAYMENT -> DISPOSAL_FIAT"
+     ]
+    }
+   ]
+  },
+  "eval_es": {
+   "passed_all_runs": true,
+   "runs": [
+    {
+     "case": "eval_es",
+     "passed": true,
+     "validator_ok": true,
+     "wrong_columns": [],
+     "fell_for_trap": false,
+     "wrong_codes": []
+    },
+    {
+     "case": "eval_es",
+     "passed": true,
+     "validator_ok": true,
+     "wrong_columns": [],
+     "fell_for_trap": false,
+     "wrong_codes": []
+    },
+    {
+     "case": "eval_es",
+     "passed": true,
+     "validator_ok": true,
+     "wrong_columns": [],
+     "fell_for_trap": false,
+     "wrong_codes": []
+    }
+   ]
+  },
+  "eval_it": {
+   "passed_all_runs": true,
+   "runs": [
+    {
+     "case": "eval_it",
+     "passed": true,
+     "validator_ok": true,
+     "wrong_columns": [],
+     "fell_for_trap": false,
+     "wrong_codes": []
+    },
+    {
+     "case": "eval_it",
+     "passed": true,
+     "validator_ok": true,
+     "wrong_columns": [],
+     "fell_for_trap": false,
+     "wrong_codes": []
+    },
+    {
+     "case": "eval_it",
+     "passed": true,
+     "validator_ok": true,
+     "wrong_columns": [],
+     "fell_for_trap": false,
+     "wrong_codes": []
+    }
+   ]
+  }
+ },
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "calls": 15,
+  "retries": 0,
+  "tokens_in": 57204,
+  "tokens_out": 51043,
+  "cost_usd": 0.9373
+ }
+}

@@ -1,170 +1,188 @@
 {
  "client": "valdora",
- "planner": "offline",
+ "planner": "claude:claude-sonnet-5-5",
  "columns": {
   "owners": {
    "owner_id": {
     "source": "customer_id",
-    "confidence": 1.0,
-    "reason": "header 'customer_id' and values like ['V100000', 'V100001']"
+    "confidence": 0.98,
+    "reason": "Client's own user ID"
    },
    "owner_type": {
     "source": "customer_type",
-    "confidence": 0.77,
-    "reason": "header 'customer_type' and values like ['P', 'L']"
+    "confidence": 0.9,
+    "reason": "Codes P/L correspond to individual/legal entity"
    },
    "entity_type": {
     "source": "entity_status",
     "confidence": 0.95,
-    "reason": "header 'entity_status' and values like ['active_nfe', 'passive_nfe']"
+    "reason": "Values active_nfe/passive_nfe/excluded match the entity classification"
    },
    "full_name": {
     "source": "name",
-    "confidence": 0.84,
-    "reason": "header 'name' and values like ['Elena Lef\u00e8vre', 'Quarry Labs 1']"
+    "confidence": 0.97,
+    "reason": "Name of the individual or entity"
    },
    "address_country": {
     "source": "country",
-    "confidence": 1.0,
-    "reason": "header 'country' and values like ['DE', 'NL']"
+    "confidence": 0.85,
+    "reason": "Plain 'country' beside a separate tax residence column is the KYC address country"
    },
    "tax_residences": {
     "source": "residence_for_tax",
-    "confidence": 1.0,
-    "reason": "header 'residence_for_tax' and values like ['DE', 'NL']"
+    "confidence": 0.93,
+    "reason": "Explicit tax residence column; citizenship and address country are not tax residence"
    },
    "tins": {
     "source": "tax_number",
-    "confidence": 0.96,
-    "reason": "header 'tax_number' and values like ['B89727343', '82872478053']"
+    "confidence": 0.93,
+    "reason": "Tax identification number"
    },
    "no_tin_reason": {
     "source": "tin_missing_reason",
-    "confidence": 0.87,
-    "reason": "header 'tin_missing_reason' and values like ['NOT_ISSUED']"
+    "confidence": 0.97,
+    "reason": "Reason the TIN is missing"
    },
    "birth_date": {
     "source": "dob",
-    "confidence": 1.0,
-    "reason": "header 'dob' and values like ['1974-06-26', '1989-10-19']"
+    "confidence": 0.97,
+    "reason": "Date of birth"
    },
    "self_cert_signed_on": {
     "source": "certification_date",
-    "confidence": 1.0,
-    "reason": "header 'certification_date' and values like ['2026-09-15', '2026-07-30']"
+    "confidence": 0.8,
+    "reason": "Most likely the self-certification signature date; some sample dates are later in 2026, so confirm"
    }
   },
   "controlling_persons": {
    "entity_id": {
     "source": "customer_id",
-    "confidence": 1.0,
-    "reason": "header 'customer_id' and values like ['V100033', 'V100196']"
+    "confidence": 0.9,
+    "reason": "ID of the entity controlled; matches owner IDs in the owners file"
    },
    "cp_name": {
     "source": "person_name",
-    "confidence": 0.84,
-    "reason": "header 'person_name' and values like ['Jan Grech', 'Noor Mart\u00edn']"
+    "confidence": 0.97,
+    "reason": "Name of the controlling person"
    },
    "cp_residences": {
     "source": "person_tax_residence",
-    "confidence": 0.82,
-    "reason": "header 'person_tax_residence' and values like ['FR', 'ES']"
+    "confidence": 0.95,
+    "reason": "Tax residence of the person"
    },
    "cp_tins": {
     "source": "person_tax_number",
-    "confidence": 0.96,
-    "reason": "header 'person_tax_number' and values like ['1478871391203', '63500924V']"
+    "confidence": 0.95,
+    "reason": "Tax number of the person"
    },
    "cp_birth_date": {
     "source": "person_dob",
-    "confidence": 0.76,
-    "reason": "header 'person_dob' and values like ['1981-06-20', '1992-12-07']"
+    "confidence": 0.97,
+    "reason": "Date of birth"
    }
   },
   "assets": {
    "asset_code": {
     "source": "token",
-    "confidence": 1.0,
-    "reason": "header 'token' and values like ['BTC', 'ETH']"
+    "confidence": 0.97,
+    "reason": "Ticker"
    },
    "asset_name": {
     "source": "token_name",
-    "confidence": 0.84,
-    "reason": "header 'token_name' and values like ['Bitcoin', 'Ether']"
+    "confidence": 0.97,
+    "reason": "Full name"
    },
    "asset_class": {
     "source": "category",
-    "confidence": 1.0,
-    "reason": "header 'category' and values like ['crypto', 'stablecoin']"
+    "confidence": 0.95,
+    "reason": "Asset category: crypto, stablecoin or emoney"
    }
   },
   "transactions": {
    "tx_id": {
     "source": "movement_id",
-    "confidence": 1.0,
-    "reason": "header 'movement_id' and values like ['VT500000', 'VT500001']"
+    "confidence": 0.97,
+    "reason": "Transaction ID"
    },
    "owner_id": {
     "source": "customer_id",
-    "confidence": 1.0,
-    "reason": "header 'customer_id' and values like ['V100575', 'V100295']"
+    "confidence": 0.97,
+    "reason": "User of the transaction"
    },
    "tx_date": {
     "source": "booked_on",
-    "confidence": 1.0,
-    "reason": "header 'booked_on' and values like ['2026-10-17T23:27:00Z', '2026-02-17T20:54:00Z']"
+    "confidence": 0.95,
+    "reason": "ISO 8601 timestamp"
    },
    "tx_type": {
     "source": "movement",
-    "confidence": 1.0,
-    "reason": "header 'movement' and values like ['onramp', 'receive']"
+    "confidence": 0.9,
+    "reason": "Movement type code"
    },
    "asset_code": {
     "source": "token",
-    "confidence": 1.0,
-    "reason": "header 'token' and values like ['SOL', 'BTC']"
+    "confidence": 0.97,
+    "reason": "Asset ticker"
    },
    "units": {
     "source": "amount",
-    "confidence": 1.0,
-    "reason": "header 'amount' and values like ['1.592048', '0.013975']"
+    "confidence": 0.92,
+    "reason": "Number of units of the token"
    },
    "fiat_value": {
     "source": "fiat_equivalent",
-    "confidence": 1.0,
-    "reason": "header 'fiat_equivalent' and values like ['196.47', '694.25']"
+    "confidence": 0.95,
+    "reason": "Fiat fair market value"
    },
    "fiat_currency": {
     "source": "fiat",
-    "confidence": 1.0,
-    "reason": "header 'fiat' and values like ['EUR']"
+    "confidence": 0.95,
+    "reason": "Currency code of the fiat value"
    }
   }
  },
  "values": {
   "owner_type": {
-   "L": "ENTITY",
-   "P": "INDIVIDUAL"
+   "P": "INDIVIDUAL",
+   "L": "ENTITY"
   },
   "entity_type": {
    "active_nfe": "ACTIVE",
-   "excluded": "EXCLUDED",
-   "passive_nfe": "PASSIVE"
+   "passive_nfe": "PASSIVE",
+   "excluded": "EXCLUDED"
   },
   "asset_class": {
    "crypto": "CRYPTO_ASSET",
-   "emoney": "SPECIFIED_EMONEY",
-   "stablecoin": "STABLECOIN"
+   "stablecoin": "STABLECOIN",
+   "emoney": "SPECIFIED_EMONEY"
   },
   "tx_type": {
-   "merchant": "RETAIL_PAYMENT",
-   "offramp": "DISPOSAL_FIAT",
    "onramp": "ACQUISITION_FIAT",
+   "offramp": "DISPOSAL_FIAT",
+   "swap_to": "ACQUISITION_CRYPTO",
+   "swap_from": "DISPOSAL_CRYPTO",
    "receive": "TRANSFER_IN",
    "send": "TRANSFER_OUT",
-   "swap_from": "DISPOSAL_CRYPTO",
-   "swap_to": "ACQUISITION_CRYPTO"
+   "merchant": "RETAIL_PAYMENT"
   }
+ },
+ "questions_for_client": [
+  "Does 'merchant' cover card spend paid in crypto (a disposal against fiat) or only payments to merchants? I mapped it to RETAIL_PAYMENT, but a card spend should be DISPOSAL_FIAT, and a retail payment is only reportable above USD 50,000. Is there a field that separates card spend from merchant payments, or an amount threshold you apply?",
+  "Can you confirm that customer_type 'P' means a natural person and 'L' a legal entity?",
+  "Is 'country' the residence address on file from KYC? I did not use 'citizenship', because it is not tax residence.",
+  "Does certification_date hold the date the self-certification was signed? Some sample dates are late in 2026, so please check they are not due dates or expiry dates.",
+  "When someone has several tax residences, how are residences and TINs stored in one cell (delimiter and order)? The samples show one value per row.",
+  "In the controlling persons file, does customer_id identify the controlled entity and not the person? Is there a separate ID for the person?",
+  "The assets list has EURE, an e-money token, and the transactions use it. Should its transactions be left out of the report as specified e-money? The transaction file has no sign for fiat_equivalent. It is in EUR, so the USD 50,000 retail threshold needs a conversion."
+ ],
+ "attempts": 1,
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "calls": 1,
+  "retries": 0,
+  "tokens_in": 3648,
+  "tokens_out": 3143,
+  "cost_usd": 0.0581
  },
  "fingerprint": "b6b7036661ae",
  "validation": {
@@ -172,5 +190,5 @@
   "warnings": [],
   "ok": true
  },
- "proposed_at": "2026-12-13T09:49:59+00:00"
+ "proposed_at": "2026-12-13T17:53:39+00:00"
 }
