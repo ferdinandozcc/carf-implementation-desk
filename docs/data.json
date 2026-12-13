@@ -1,6 +1,6 @@
 {
  "today": "2026-12-13",
- "built_at": "2026-12-13T18:08:56+00:00",
+ "built_at": "2026-12-13T18:14:46+00:00",
  "clients": {
   "kestrel": {
    "id": "kestrel",
@@ -66,8 +66,8 @@
    },
    "readiness": {
     "client": "kestrel",
-    "mapping": "proposed",
-    "mapping_confirmed_by": null,
+    "mapping": "confirmed",
+    "mapping_confirmed_by": "Ferdinando Zanardi, Implementation Manager (GitHub: ferdinandozcc)",
     "blocked_by_mapping": [],
     "findings": [
      {
@@ -264,6 +264,23 @@
        "KT501169"
       ],
       "pct": 0.4
+     },
+     {
+      "id": "kestrel:retail_payment_below_threshold",
+      "table": "transactions",
+      "check": "retail_payment_below_threshold",
+      "blocking": true,
+      "rows": 202,
+      "of": 4016,
+      "what": "Coded as a reportable retail payment but worth USD 50,000 or less: it is a transfer out, and the code needs fixing",
+      "sample_ids": [
+       "KT500055",
+       "KT500067",
+       "KT500076",
+       "KT500080",
+       "KT500084"
+      ],
+      "pct": 5.03
      }
     ],
     "metrics": {
@@ -278,11 +295,11 @@
      "tx_with_known_owner_pct": 97.93,
      "assets_classified_pct": 100.0,
      "tx_value_and_date_ok_pct": 98.78,
-     "blocking_findings": 11
+     "blocking_findings": 12
     }
    },
    "forecast": {
-    "source_fix_points": 14.1,
+    "source_fix_points": 19.9,
     "pace_points_per_week": 5.2,
     "users_to_reach": 52,
     "uat_weeks_left": 2,
@@ -354,10 +371,10 @@
     {
      "id": "G8",
      "name": "A named person confirmed the column mapping",
-     "value": 0,
+     "value": 1,
      "pass_if": ">= 1",
      "blocking": true,
-     "status": "fail"
+     "status": "pass"
     },
     {
      "id": "G9",
@@ -434,6 +451,10 @@
      {
       "issue": "Same transaction ID sent twice",
       "rows": 16
+     },
+     {
+      "issue": "Coded as a reportable retail payment but worth USD 50,000 or less: it is a transfer out, and the code needs fixing",
+      "rows": 202
      }
     ],
     "decisions": [
@@ -498,8 +519,8 @@
      "id": "UAT-08",
      "case": "Categories",
      "expected": "Every code maps to a CARF category; retail payments are above the threshold",
-     "result": "pass",
-     "rows": 0
+     "result": "fail",
+     "rows": 202
     },
     {
      "id": "UAT-09",
@@ -510,9 +531,9 @@
     }
    ],
    "mapping": {
-    "status": "proposed",
+    "status": "confirmed",
     "planner": "claude:claude-sonnet-5-5",
-    "confirmed_by": null,
+    "confirmed_by": "Ferdinando Zanardi, Implementation Manager (GitHub: ferdinandozcc)",
     "validation": {
      "errors": [],
      "warnings": [],
@@ -680,7 +701,7 @@
       "CONVERT_OUT": "DISPOSAL_CRYPTO",
       "TRANSFER_IN": "TRANSFER_IN",
       "TRANSFER_OUT": "TRANSFER_OUT",
-      "PAYMENT": "DISPOSAL_FIAT"
+      "PAYMENT": "RETAIL_PAYMENT"
      }
     },
     "questions_for_client": [
@@ -695,8 +716,8 @@
    },
    "requirements": {
     "client": "Kestrel Brokerage",
-    "mapping_status": "proposed",
-    "confirmed_by": null,
+    "mapping_status": "confirmed",
+    "confirmed_by": "Ferdinando Zanardi, Implementation Manager (GitHub: ferdinandozcc)",
     "integration": {
      "source_systems": [
       "Order management system",
@@ -1085,7 +1106,8 @@
      "Is settlement_date the date of the transaction itself, or is there a separate trade or execution date?",
      "Is gross_amount the fair market value of the transaction in EUR, and is it before or after fees?",
      "Which date of birth should we use for LEGAL entities? The TIN and birth date columns may be empty for them.",
-     "Does the user export leave out accounts closed during the year? Their transactions stay in scope."
+     "Does the user export leave out accounts closed during the year? Their transactions stay in scope.",
+     "202 payments are coded as retail payments below the USD 50,000 threshold. Confirm with your tax adviser that they are reported as transfers out, and change the code at the source."
     ]
    },
    "claude": {
@@ -1293,7 +1315,7 @@
     }
    },
    "note": {
-    "text": "Subject: Kestrel Brokerage, weekly status for your DAC8 filing\n\nHello. You're in UAT cycle 2, and the next milestone is UAT cycle 2 sign-off on 15 January 2027. Your first report is due on 30 September 2027. We aim to be ready by 19 August 2027, which leaves six weeks for your review and sign-off.\n\nAt the current pace we expect to be ready by 14 March 2027 (85% likely). That gives more than a 95% chance of making the 19 August 2027 date, so we'd call this on track.\n\nWhat needs your team this week:\n- Transaction whose user isn't in the user file: 83 records, for example KT500028, KT500059, KT500063.\n- No fiat value: 49 records, for example KT500033, KT500081, KT500270.\n- TIN doesn't match its country's format for this type of holder: 18 records, for example K100009, K100015, K100040.\n\nIf you think a record is flagged by mistake, reply with its id and I'll check it the same day.",
+    "text": "Subject: Kestrel Brokerage, weekly status for your DAC8 filing\n\nHello. You're in UAT cycle 2, and the next milestone is UAT cycle 2 sign-off on 15 January 2027. Your first report is due on 30 September 2027. We aim to be ready by 19 August 2027, which leaves six weeks for your review and sign-off.\n\nAt the current pace we expect to be ready by 14 March 2027 (85% likely). That gives more than a 95% chance of making the 19 August 2027 date, so we'd call this on track.\n\nWhat needs your team this week:\n- Coded as a reportable retail payment but worth USD 50,000 or less: it is a transfer out, and the code needs fixing: 202 records, for example KT500055, KT500067, KT500076.\n- Transaction whose user isn't in the user file: 83 records, for example KT500028, KT500059, KT500063.\n- No fiat value: 49 records, for example KT500033, KT500081, KT500270.\n\nIf you think a record is flagged by mistake, reply with its id and I'll check it the same day.",
     "drafted_by": "template",
     "grounding": {
      "passed": true,
@@ -3906,6 +3928,27 @@
      "K218449"
     ],
     "file": "closed_accounts.csv"
+   }
+  },
+  {
+   "client": "kestrel",
+   "check": "retail_payment_below_threshold",
+   "symptom": "205 retail payments below the threshold",
+   "steps": [
+    "205 transactions use the client's code for retail payments.",
+    "Their values run from 66 to 3,806 EUR, median 638.",
+    "CARF reports a retail payment only above USD 50,000; below that it is a transfer of the crypto-asset."
+   ],
+   "root_cause": "The client uses one code for every merchant payment, whatever the amount.",
+   "fix": "Code payments of USD 50,000 or less as transfers out at the source, or send the amount band so the mapping can split them. Confirm the treatment with the client's tax adviser.",
+   "owner": "Client finance, with its tax adviser",
+   "escalate": "To the platform's tax specialists if the client disagrees with the treatment.",
+   "evidence": {
+    "tx_ids": [
+     "KT500055",
+     "KT500067",
+     "KT500076"
+    ]
    }
   },
   {

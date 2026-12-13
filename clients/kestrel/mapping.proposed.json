@@ -163,7 +163,7 @@
    "CONVERT_OUT": "DISPOSAL_CRYPTO",
    "TRANSFER_IN": "TRANSFER_IN",
    "TRANSFER_OUT": "TRANSFER_OUT",
-   "PAYMENT": "DISPOSAL_FIAT"
+   "PAYMENT": "RETAIL_PAYMENT"
   }
  },
  "questions_for_client": [
@@ -190,5 +190,5 @@
   "warnings": [],
   "ok": true
  },
- "proposed_at": "2026-12-13T17:53:59+00:00"
+ "proposed_at": "2026-12-13T18:14:42+00:00"
 }
