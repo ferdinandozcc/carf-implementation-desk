@@ -2,6 +2,8 @@
 
 **Live demo: [ferdinandozcc.github.io/carf-implementation-desk](https://ferdinandozcc.github.io/carf-implementation-desk/)**
 
+<a href="https://ferdinandozcc.github.io/carf-implementation-desk/"><img src="docs/header.gif" alt="A short tour of a client's CARF go-live: the plan, the confirmed mapping, the findings, the go/no-go gates and the client note" width="100%"></a>
+
 I ran more than twenty enterprise API integrations at Pearson, from kickoff through two UAT cycles and a go/no-go to
 go-live and hypercare, and cut the time to go-live from about a month to two weeks. This repo is that way of working,
 applied to crypto-asset service providers getting ready for their first CARF and DAC8 filing.
