@@ -1,24 +1,43 @@
 # CARF implementation desk
 
-**Live demo: [ferdinandozcc.github.io/carf-implementation-desk](https://ferdinandozcc.github.io/carf-implementation-desk/)**
-
 <a href="https://ferdinandozcc.github.io/carf-implementation-desk/"><img src="docs/header.gif" alt="A short tour of a client's CARF go-live: the plan, the confirmed mapping, the findings, the go/no-go gates and the client note" width="100%"></a>
+
+The desk of an implementation manager with three clients, each getting ready for its first CARF or DAC8 filing. Code computes every number. AI proposes the column mapping and drafts the note. A named person confirms the mapping and approves the note.
+
+**[▶ Open the live demo](https://ferdinandozcc.github.io/carf-implementation-desk/)** · no install, no API key
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/scorecard-dark.svg"><img src="docs/readme/scorecard-light.svg" alt="3 clients, one implementation manager, each with its own regime and filing deadline. 9 go-live gates for each client, computed from the data, never typed in. 4 of 5 layouts mapped right by Claude, in 3 runs in a row, graded by code. 3 of 5 for the rule-based planner, a named person confirms either one." width="100%"></picture>
 
 I ran more than twenty enterprise API integrations at Pearson, from kickoff through two UAT cycles and a go/no-go to
 go-live and hypercare, and cut the time to go-live from about a month to two weeks. This repo is that way of working,
 applied to crypto-asset service providers getting ready for their first CARF and DAC8 filing.
 
-It is the desk of an implementation manager with three clients. For each one: the plan and who owns what, the data
-requirements and how the data arrives, the mapping of the client's own columns and codes, what can't be reported as it
-is and why, UAT cases, go-live gates, a forecast of the ready date against the filing deadline, the RAID log and the
-weekly note to the client. Across clients: debugging case files, and what keeps coming back as an ask for the product
-team.
+## How it works
 
-Code computes every number. AI proposes the column mapping and drafts the note. A named person confirms the mapping and
-approves the note, and the desk refuses both when the evidence doesn't hold.
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/flow-dark.svg"><img src="docs/readme/flow-light.svg" alt="What happens to one client. The client&#x27;s files (their own columns and their own codes), AI proposes (a mapping, with a confidence and a reason), The validator (refuses nationality as tax residence), A person confirms (by name, and the coding agent can&#x27;t), Gates and the note (a go or no-go, a ready date, a checked note)." width="100%"></picture>
+
+The desk refuses a mapping or a note when the evidence doesn't hold. A refused mapping stops everything downstream, and a confirmed one lapses when the client sends a new file layout.
+
+## Use it for your clients
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/adapt-dark.svg"><img src="docs/readme/adapt-light.svg" alt="Your clients. A folder for each one, with its files, its plan and owners, and the mapping proposed for it. Your gates. One file of go-live gates, changed only by a person in a reviewed pull request. Your regime. Deadlines kept next to their public source, so a date can be checked when the rules change. Your planner. Rules that run offline with no key, or Claude. The same validator judges both." width="100%"></picture>
+
+## Try it
+
+```
+pip install -e ".[dev]"
+python -m desk report                              # every client, writes the page and docs/clients/<id>.md
+python -m desk check valdora                       # what can't be reported, with row ids
+python -m desk trace kestrel tx_unknown_owner      # follow one finding to its root cause
+python -m desk gates kestrel                       # go-live gates and the go/no-go
+```
 
 > The clients, their users and their transactions are fictional. Deadlines come from public sources listed below.
 > This is a portfolio piece by Ferdinando Zanardi and is not affiliated with any reporting platform or vendor.
+
+## The detail
+
+<details><summary><b>The three clients</b></summary>
 
 | The client | Regime and first report due | Where they are |
 |---|---|---|
@@ -26,7 +45,9 @@ approves the note, and the desk refuses both when the evidence doesn't hold.
 | Valdora Wallet, a custodial wallet provider | DAC8 in Luxembourg, 30 June 2027 | Data mapping |
 | Kestrel Brokerage, a crypto broker | DAC8 in Malta, 30 September 2027 | UAT cycle 2, and a new file layout this week |
 
-## Run it in two minutes
+</details>
+
+<details><summary><b>Every command</b></summary>
 
 ```
 pip install -e ".[dev]"
@@ -43,50 +64,9 @@ python -m evals.run                                # the mapping planner against
 
 No API key is needed. With `ANTHROPIC_API_KEY` set, `--planner claude` uses Claude for the mapping and the note.
 
-## What happens to one client
+</details>
 
-1. **Plan and owners.** Milestones from kickoff to first filing and hypercare, with the regulatory ones marked, and who
-   owns what on the business side, on the IT side and on ours (`clients/<id>/profile.yaml`).
-2. **Data requirements and integration.** Which systems the data comes from, how history and ongoing data arrive (file,
-   API, webhooks), and every model field with the client column it comes from, how full it is and what it looks like.
-   Open questions for the client are collected from the validator and the findings. The sheet is generated, so it can't
-   drift from the data (`desk/requirements.py`, `docs/clients/<id>.md`).
-3. **Mapping.** A planner proposes how each column and code maps to the model, with a confidence and a reason. The
-   validator then checks what a planner can't be trusted with: that values look like their field, that nothing is
-   mapped twice, that every client code has a model value, and that tax residence never comes from a nationality,
-   citizenship or passport column. When two columns could both be tax residence, it stops and asks a person. A refused
-   mapping stops everything downstream. A confirmed mapping lapses when the client sends a new file layout, which is
-   what happened to Kestrel this week (`desk/mapping.py`).
-4. **What can't be reported as it is.** A signed self-certification that passes the reasonableness check against the
-   KYC address; a TIN for every tax residence, in its country's format for that kind of holder (with the check digit for
-   Spain and the Netherlands), or a reason for none; a date of birth for individuals; a classification for every entity,
-   and complete controlling persons for passive ones; a classification for every asset; and for every transaction a
-   known user, an ISO date inside 2026, a fiat value and currency, a CARF category, and no retail payment coded below
-   USD 50,000 (`desk/readiness.py`).
-5. **UAT, gates and the ready date.** Nine UAT cases run on every load. Nine go-live gates are computed from the data,
-   the UAT sign-offs and whether a person confirmed the mapping (`config/gates.yaml`). The ready date keeps two kinds
-   of work apart: fixes at the source run at the client team's own past pace, and documents arrive at the pace the
-   client's users answer. The cutoff keeps six weeks before the deadline for the client's review and sign-off
-   (`desk/plan.py`).
-6. **RAID and the note.** Risks and issues are computed; assumptions and decisions are written down per client. The
-   weekly note names the three biggest blockers with example ids, and can't be approved if a number or a date in it
-   isn't in the computed facts (`desk/notes.py`).
-
-## Debugging, case by case
-
-`python -m desk trace` follows a finding to its cause before anything is escalated. Three are traced from the files:
-
-- **Kestrel, 83 transactions with no user.** All 35 missing ids are in the closed-accounts file the client also sent,
-  and every one of those transactions happened before the account closed. The user export only includes active
-  accounts. Fixed at the client's export, nothing to change on the platform.
-- **Northbridge, 840 dates in DD/MM/YYYY.** One contiguous block at the end of the file, January and February 2026, from
-  the ledger they migrated off in March. 359 of them have a day of 12 or less, so converting them on our side would be
-  a guess. The client re-exports that batch in ISO 8601.
-- **Kestrel, retail payments below the threshold.** The client uses one code for every merchant payment. CARF reports
-  a retail payment only above USD 50,000; below that it is a transfer. The client fixes the code, after checking with
-  its tax adviser.
-
-## What the AI does, and what it doesn't
+<details><summary><b>What the AI does, and what it doesn't</b></summary>
 
 | Job | Who does it | Who checks it | Who decides |
 |---|---|---|---|
@@ -113,7 +93,9 @@ which records the GitHub account that ran it. The coding agent that built this r
 rules, each pointing at the test that enforces it, and a Claude Code hook (`tools/guard.py`) refuses to let the agent
 confirm a mapping, approve a note, or edit the gates, the deadlines or the clients' files.
 
-## What failed, what I learned, what replaced it
+</details>
+
+<details><summary><b>What failed, what I learned, what replaced it</b></summary>
 
 | What failed | What I learned | What replaced it | Measured result |
 |---|---|---|---|
@@ -126,22 +108,9 @@ confirm a mapping, approve a note, or edit the gates, the deadlines or the clien
 The second, third, fourth and fifth rows came from a review of the first version by a second AI model, read against
 the role this was built for and the public CARF rules.
 
-## Assumptions
+</details>
 
-- Deadlines: UK first report by 31 May 2027 and registration by 31 January 2027 (HMRC guidance and internal manual
-  IEIM8000050); Luxembourg by 30 June each year for the previous year (EY on the Luxembourg DAC8 law); Malta by
-  30 September 2027 (KPMG, July 2026). EU member states exchange the 2026 data by 30 September 2027 (European
-  Commission). `config/jurisdictions.yaml` keeps the source next to each date. National rules change.
-- The data model follows what the public OECD CARF rules and XML schema user guide ask for. Field names are this repo's
-  own. It doesn't decide which residences are reportable for a filer or aggregate transactions per user, asset and
-  category; a reporting platform does both.
-- TIN checks are format checks by country and holder type, with check digits for Spain and the Netherlands. A TIN can
-  pass and still not exist; a country without a rule is checked by a person, never passed.
-- The USD 50,000 retail payment threshold is converted with fixed planning rates (`desk/model.py`).
-- Effort points, each client's pace, its users' response rate and the six-week cutoff are planning assumptions, agreed
-  with each client at kickoff in a real project (`config/effort.yaml`, `clients/<id>/profile.yaml`).
-
-## How it is built
+<details><summary><b>How it is built</b></summary>
 
 ```
 desk/           model, TIN rules, mapping and its validator, readiness, plan, requirements, trace, notes, Claude planner, MCP, page
@@ -150,8 +119,12 @@ clients/        three fictional clients: their files, profile (plan, owners, int
 evals/          the mapping planner graded against five known layouts, two of them in Spanish and Italian
 tests/          the desk's guarantees and the house rules
 tools/guard.py  the Claude Code hook that keeps the coding agent out of decisions
-docs/           the live page and the requirements sheets, built by python -m desk report
+tools/readme_art.py  the images in this file, with a check in CI\ndocs/           the live page and the requirements sheets, built by python -m desk report
 ```
 
 The same answers are available over MCP, read-only, so a client's engineer can ask "what blocks our go-live?" from any
 MCP client (`python -m desk.mcp_server`). Python 3.12, pandas and numpy; the Anthropic SDK and MCP are optional.
+
+</details>
+
+The step-by-step account of one client, three debugging cases and the assumptions are in [DETAIL.md](DETAIL.md).

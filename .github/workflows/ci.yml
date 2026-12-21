@@ -18,3 +18,5 @@ jobs:
         run: python -m evals.run
       - name: The whole desk, and the page, from the committed files
         run: python -m desk report
+      - name: README images match the code
+        run: pip install -r tools/requirements-art.txt && python tools/readme_art.py --check
