@@ -22,6 +22,8 @@ The desk refuses a mapping or a note when the evidence doesn't hold. A refused m
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/adapt-dark.svg"><img src="docs/readme/adapt-light.svg" alt="Your clients. A folder for each one, with its files, its plan and owners, and the mapping proposed for it. Your gates. One file of go-live gates, changed only by a person in a reviewed pull request. Your regime. Deadlines kept next to their public source, so a date can be checked when the rules change. Your planner. Rules that run offline with no key, or Claude. The same validator judges both." width="100%"></picture>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/strip-dark.svg"><img src="docs/readme/strip-light.svg" alt="Three questions, answered by tests. What can it touch, who is watching it, and how do we stop it. Each answer is the name of a test in this repo." width="100%"></picture>
+
 ## Try it
 
 ```

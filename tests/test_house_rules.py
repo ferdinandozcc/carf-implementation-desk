@@ -39,6 +39,7 @@ def _guard(call: dict) -> int:
     return p.returncode
 
 
+# answers: touch
 def test_the_coding_agent_cannot_confirm_approve_or_move_the_gates():
     refused = [
         {"tool_name": "Bash", "tool_input": {"command": 'python -m desk confirm kestrel "Claude, agent"'}},
@@ -60,8 +61,29 @@ def test_the_coding_agent_cannot_confirm_approve_or_move_the_gates():
     assert [_guard(c) for c in allowed] == [0] * len(allowed)
 
 
+# answers: watch
 def test_the_guard_is_wired_before_every_shell_command_and_edit():
     s = json.loads((ROOT / ".claude/settings.json").read_text(encoding="utf-8"))
     hooks = s["hooks"]["PreToolUse"]
     assert any("Bash" in h["matcher"] and "Edit" in h["matcher"] and "Write" in h["matcher"]
                and any("tools/guard.py" in c["command"] for c in h["hooks"]) for h in hooks)
+
+
+def test_the_three_question_strip_is_what_the_tagged_tests_say():
+    """Nobody writes the strip by hand. A test says which question it answers with a comment on the line above it, and
+    the published file has to match. A question with no test stays on the strip, empty, and the image says so."""
+    import json
+    import re
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    tagged = {key: [] for key in ("touch", "watch", "stop")}
+    for path in sorted((root / "tests").glob("test_*.py")):
+        for key, name in re.findall(r"^# answers: (\w+)\n(?:@.*\n)*def (test_\w+)\(", path.read_text(encoding="utf-8"), re.M):
+            tagged[key].append({"file": f"tests/{path.name}", "test": name})
+    strip = json.loads((root / "docs/readme" / "strip.json").read_text(encoding="utf-8"))
+    assert [q["key"] for q in strip["questions"]] == ["touch", "watch", "stop"]
+    assert {q["key"]: q["tests"] for q in strip["questions"]} == tagged
+    image = (root / "docs/readme" / "strip-light.svg").read_text(encoding="utf-8")
+    for q in strip["questions"]:
+        if not q["tests"]:
+            assert "not covered yet" in image
