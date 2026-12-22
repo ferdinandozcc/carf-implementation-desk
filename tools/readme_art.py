@@ -178,6 +178,78 @@ ADAPT = [("Your clients", "A folder for each one, with its files, its plan and o
          ("Your planner", "Rules that run offline with no key, or Claude. The same validator judges both.")]
 
 
+# Three questions, each answered by the names of tests. Nothing here is written by hand: a test says which question it
+# answers with a comment on the line above it ("# answers: stop"), and this collects them. A question no test
+# answers is drawn as "not covered yet". It is never left out.
+import json as _json  # noqa: E402
+import re as _re  # noqa: E402
+
+QUESTIONS = [("touch", "touch", "What can it touch?"), ("watch", "watch", "Who is watching it?"), ("stop", "stop", "How do we stop it?")]
+NOT_COVERED = "not covered yet"
+STRIP_LABEL = "Three questions, answered by tests"
+STRIP_NOTE = "Each line is the name of a test. Built by tools/readme_art.py, and CI fails if it no longer matches."
+TAG = _re.compile(r"^# answers: (\w+)\n(?:@.*\n)*def (test_\w+)\(", _re.M)
+
+
+def answers(tests: Path | None = None) -> dict[str, list[dict[str, str]]]:
+    """question -> the tests that say they answer it, in file order."""
+    tests = tests or ROOT / "tests"
+    word = {w: key for key, w, _ in QUESTIONS}
+    found: dict[str, list[dict[str, str]]] = {key: [] for key, _, _ in QUESTIONS}
+    for path in sorted(tests.glob("test_*.py")):
+        for w, name in TAG.findall(path.read_text(encoding="utf-8")):
+            if w not in word:
+                raise SystemExit(f"{path.name}: '{w}' is not one of the questions ({', '.join(word)})")
+            found[word[w]].append({"file": f"tests/{path.name}", "test": name})
+    return found
+
+
+def plain_name(test: str) -> str:
+    words = test.removeprefix("test_").replace("_", " ")
+    return words[:1].upper() + words[1:]
+
+
+def strip(found: dict[str, list[dict[str, str]]], c: dict) -> str:
+    pad, gap, top = 24, 16, 66
+    tw = (W - 2 * pad - gap * 2) / 3
+    columns = []
+    for key, _, question in QUESTIONS:
+        rows, y = [], 62.0
+        for item in found[key]:
+            lines = wrap(plain_name(item["test"]), 12.5, 400, tw - 54)
+            rows.append((y, lines, item["file"].removeprefix("tests/")))
+            y += len(lines) * 15.5 + 14 + 10
+        columns.append((question, rows, y))
+    th = max(max(y for _, _, y in columns) + 6, 112)
+    body = [f'<rect x="{pad}" y="20" width="{width(STRIP_LABEL, 14.5, 700) + 28:.0f}" height="30" rx="15" fill="{c["mark"]}"/>',
+            text(pad + 14, 40.5, STRIP_LABEL, 14.5, c["on_mark"], 700)]
+    for i, (question, rows, _) in enumerate(columns):
+        x = pad + i * (tw + gap)
+        body += [f'<rect x="{x:.1f}" y="{top}" width="{tw:.1f}" height="{th:.1f}" rx="12" fill="{c["card"]}" stroke="{c["line"]}"/>',
+                 text(x + 20, top + 34, question, 17.5, c["ink"], 700)]
+        if not rows:
+            chip = width(NOT_COVERED, 12.5, 700) + 20
+            body += [f'<rect x="{x + 20:.1f}" y="{top + 52}" width="{chip:.1f}" height="24" rx="12" fill="none" '
+                     f'stroke="{c["arrow"]}" stroke-width="1.4"/>', text(x + 30, top + 68.5, NOT_COVERED, 12.5, c["arrow"], 700)]
+        for y, lines, file in rows:
+            body.append(f'<rect x="{x + 20:.1f}" y="{top + y - 9:.1f}" width="8" height="8" rx="4" fill="{c["mark"]}" '
+                        f'stroke="{c["arrow"]}" stroke-width="1"/>')
+            for k, ln in enumerate(lines):
+                body.append(text(x + 38, top + y + k * 15.5, ln, 12.5, c["ink"], 400))
+            body.append(text(x + 38, top + y + len(lines) * 15.5 - 1, file, 10.5, c["muted"], 400))
+    body.append(text(pad + 2, top + th + 24, STRIP_NOTE, 11.5, c["muted"], 400))
+    words = f"{STRIP_LABEL}. " + " ".join(
+        f"{question} " + ("; ".join(f"{plain_name(i['test'])} ({i['file']})" for i in found[key]) or NOT_COVERED) + "."
+        for key, _, question in QUESTIONS)
+    return svg(int(top + th + 42), body, words, c)
+
+
+def strip_json(found: dict[str, list[dict[str, str]]]) -> str:
+    """The same answers as data, for a page that lists several repos."""
+    return _json.dumps({"questions": [{"key": k, "question": q, "tests": found[k]} for k, _, q in QUESTIONS]},
+                       indent=2, ensure_ascii=False) + "\n"
+
+
 def build() -> dict[str, str]:
     f = facts()
     files = {}
@@ -185,6 +257,10 @@ def build() -> dict[str, str]:
         files[f"scorecard-{theme}.svg"] = scorecard(tiles(f), c)
         files[f"flow-{theme}.svg"] = flow(FLOW_LABEL, [(a.format(**f), b.format(**f)) for a, b in FLOW], c)
         files[f"adapt-{theme}.svg"] = adapt(ADAPT, c)
+    found = answers()
+    for theme, c in (("light", LIGHT), ("dark", DARK)):
+        files[f"strip-{theme}.svg"] = strip(found, c)
+    files["strip.json"] = strip_json(found)
     return files
 
 

@@ -1,0 +1,49 @@
+{
+  "questions": [
+    {
+      "key": "touch",
+      "question": "What can it touch?",
+      "tests": [
+        {
+          "file": "tests/test_desk.py",
+          "test": "test_the_validator_refuses_nationality_as_tax_residence"
+        },
+        {
+          "file": "tests/test_desk.py",
+          "test": "test_findings_carry_row_ids_that_exist_in_the_client_file"
+        },
+        {
+          "file": "tests/test_house_rules.py",
+          "test": "test_the_coding_agent_cannot_confirm_approve_or_move_the_gates"
+        }
+      ]
+    },
+    {
+      "key": "watch",
+      "question": "Who is watching it?",
+      "tests": [
+        {
+          "file": "tests/test_desk.py",
+          "test": "test_confirming_needs_a_name_and_a_clean_proposal"
+        },
+        {
+          "file": "tests/test_desk.py",
+          "test": "test_go_live_is_no_go_until_a_person_confirms_the_mapping"
+        },
+        {
+          "file": "tests/test_desk.py",
+          "test": "test_a_note_with_an_invented_number_or_date_fails_grounding"
+        },
+        {
+          "file": "tests/test_house_rules.py",
+          "test": "test_the_guard_is_wired_before_every_shell_command_and_edit"
+        }
+      ]
+    },
+    {
+      "key": "stop",
+      "question": "How do we stop it?",
+      "tests": []
+    }
+  ]
+}

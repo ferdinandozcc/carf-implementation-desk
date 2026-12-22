@@ -31,6 +31,7 @@ def test_every_residence_needs_its_own_tin():
     assert readiness.tin_status("", "ES", "INDIVIDUAL", "NOT_ISSUED") == "reason"
 
 
+# answers: touch
 def test_the_validator_refuses_nationality_as_tax_residence():
     prop = _corrected("northbridge")
     prop["columns"]["owners"]["tax_residences"] = {"source": "Nationality", "confidence": 0.9, "reason": "test"}
@@ -64,6 +65,7 @@ def test_the_self_cert_review_rule_never_blocks():
     assert all(not x.blocking for x in f if x.check == "self_cert_review_due")
 
 
+# answers: touch
 def test_findings_carry_row_ids_that_exist_in_the_client_file():
     raw = data.raw("kestrel")
     col = {"owners": "client_no", "transactions": "order_ref", "assets": "instrument", "controlling_persons": "client_no"}
@@ -76,17 +78,20 @@ def test_the_orphan_trace_finds_the_closed_accounts():
     assert "closed_accounts.csv" in t["evidence"]["file"] and "active accounts" in t["root_cause"]
 
 
+# answers: watch
 def test_confirming_needs_a_name_and_a_clean_proposal():
     with pytest.raises(SystemExit):
         mapping.confirm("valdora", "someone")                   # no role
 
 
+# answers: watch
 def test_go_live_is_no_go_until_a_person_confirms_the_mapping():
     c = report.client("valdora")
     if c["mapping"]["status"] != "confirmed":
         assert next(g for g in c["gates"] if g["id"] == "G8")["status"] == "fail" and c["decision"] == "NO-GO"
 
 
+# answers: watch
 def test_a_note_with_an_invented_number_or_date_fails_grounding():
     c = report.client("valdora")
     f = notes.facts("valdora", c)
